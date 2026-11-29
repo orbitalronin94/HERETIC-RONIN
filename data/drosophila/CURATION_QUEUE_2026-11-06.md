@@ -817,3 +817,14 @@ Se fija [omwn/omw-data](https://github.com/omwn/omw-data) en `406bf83b3c507a3d1f
 Se excluyen los paquetes share-alike, CeCILL-C, ODC-By pendiente de revisión, FinnWordNet por conflicto de licencia, Swedish SALDO por versión no confirmada, los paquetes WordNet con licencia personalizada aún no revisada y el material Wiktionary/CLDR. El código MIT del repositorio no licencia los payloads.
 
 **Estado:** discovery-only; adquisición desactivada, sin payload, sin filas/bytes y sin autorización de entrenamiento. Requisitos pendientes: hash por archivo, revisión del titular y upstream, atribución por wordnet, muestra estratificada, calidad, privacidad, seguridad, deduplicación global y G-0 completo.
+
+
+## Revisión 2026-11-29 — EuroSciVoc y estado de adquisición
+
+**EuroSciVoc (nueva candidata discovery-only).** La ficha oficial de Interoperable Europe identifica a la Publications Office of the EU como propietaria y marca sus tres distribuciones (ADMS, Turtle y SKOS-AP-EU RDF) con CC-BY-4.0; describe más de 1.000 categorías en inglés, francés, alemán, italiano, polaco y español. La ficha dice que el vocabulario se basa en OECD FoRD y que se amplía con categorías extraídas de descripciones de proyectos CORDIS. Por tanto, la licencia de distribución no sustituye la revisión de los derechos de FoRD ni de las condiciones de materiales de beneficiarios CORDIS. No hay snapshot inmutable ni hashes de payload. Adquisición desactivada; 0 filas/bytes admitidos.
+
+- Fuente: https://interoperable-europe.ec.europa.eu/collection/eu-semantic-interoperability-catalogue/solution/euroscivoc
+- Evidencia upstream: https://www.oecd.org/en/about/oecd-open-by-default-policy.html y https://cordis.europa.eu/about/legal/en
+- Antes de adquirir: fijar distribución/versionado y SHA-256, resolver linaje upstream, excluir textos de proyectos y datos personales, revisar muestras por idioma/dominio/formato y superar G-0 global.
+
+**Actions 185 y 186:** ambas completaron el preflight y bloquearon antes de descargar porque el repositorio público no dispone de `HERETIC_STAGING_PASSPHRASE` de al menos 32 caracteres. Runs: https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807 y https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913. Solo se subieron manifiestos públicos de 871 bytes; no hubo payload, staging durable ni admisiones.
