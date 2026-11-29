@@ -1,6 +1,6 @@
 # HERETIC-RONIN — biblioteca de datasets
 
-Actualizado: 2026-11-28. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
+Actualizado: 2026-11-29. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
 
 ## Resumen verificable
 
@@ -14,7 +14,7 @@ Actualizado: 2026-11-28. Este documento distingue **admitido**, **candidato** y 
 | Total de bytes admitidos contabilizados | **703.593.871 bytes (671,0 MiB)** |
 | Objetivo de biblioteca | 500.000.000.000 bytes (500 GB decimal) |
 | G-0 global para nuevas admisiones | **BLOQUEADO**: falta inventario inmutable completo de todos los splits protegidos |
-| Fuentes registradas | 116 (incluye DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
+| Fuentes registradas | 117 (incluye DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
 
 Auditoría source-scoped: [run 42362365447](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/42362365447). Artefacto de auditoría: ID `13570263309`, SHA-256 `db826ced0bcd9158fee17d254faad203e7fe9e317f510e12fcf2cd448bb42dc9`.
 
@@ -933,3 +933,19 @@ Se registra [omwn/omw-data](https://github.com/omwn/omw-data) fijado al commit `
 Quedan fuera los paquetes share-alike, CeCILL-C, ODC-By pendiente de revisión, FinnWordNet por conflicto entre índice y LICENSE, Swedish SALDO por versión de licencia no confirmada, los paquetes con licencia WordNet personalizada aún no revisados y todo el material extraído de Wiktionary/CLDR. La licencia MIT del código del repositorio no se extiende a los datos.
 
 **Estado:** discovery-only; no se ha descargado ningún payload, no hay filas ni bytes medidos, y no existe autorización de entrenamiento. Antes de adquirir: snapshot y SHA-256 por paquete, verificación del titular/upstream, atribución, calidad lingüística, privacidad, seguridad, deduplicación y G-0 global completo. Los synsets y sus formas relacionadas deberán permanecer juntos en un mismo split.
+
+
+## Descubrimiento 2026-11-29 — EuroSciVoc (candidato, no adquirido)
+
+La ficha oficial de [EuroSciVoc](https://interoperable-europe.ec.europa.eu/collection/eu-semantic-interoperability-catalogue/solution/euroscivoc) marca sus tres distribuciones (ADMS, Turtle y SKOS-AP-EU RDF) con **CC-BY-4.0**. Describe más de 1.000 categorías en inglés, francés, alemán, italiano, polaco y español. La ficha identifica como propietario a la Publications Office of the European Union y su última actualización indicada es 2025-06-05.
+
+**No se ha descargado ni admitido.** La ficha explica que EuroSciVoc se basa en la clasificación OECD Fields of Research and Development (FoRD) y que se amplió con categorías identificadas en descripciones de proyectos CORDIS mediante NLP semiautomático. La licencia de las distribuciones no se usa como sustituto de la revisión de derechos de FoRD ni de las condiciones de cada fuente CORDIS; la propia política de CORDIS distingue contenido editorial propiedad de la UE y materiales aportados por beneficiarios sujetos a sus condiciones de subvención. No hay todavía un snapshot inmutable de las distribuciones ni hashes de payload.
+
+Estado: discovery-only; adquisición y entrenamiento desactivados; 0 filas y 0 bytes medidos/admitidos. Antes de adquirir: fijar URI/versionado exactos, SHA-256, revisar upstream FoRD y linaje CORDIS, excluir texto de proyectos y material de terceros no despejado, auditar seis idiomas y ejecutar deduplicación/global G-0.
+
+## Reconciliación de Actions — runs 185 y 186
+
+- [Run 185, grupo 7/8](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807): preflight correcto, bloqueado por almacenamiento; artefacto [15279663166](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807/artifacts/15279663166), ZIP 653 bytes, SHA-256 `adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185`; manifiesto JSON 871 bytes, SHA-256 `3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992`.
+- [Run 186, grupo 1/8](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913): preflight correcto, bloqueado por almacenamiento; artefacto [15301681347](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913/artifacts/15301681347), ZIP 653 bytes, SHA-256 `8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38`; manifiesto JSON 871 bytes, SHA-256 `5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437`.
+
+Ambos manifiestos se descargaron y verificaron: `blocked_storage_gate`, `sources=[]`, 0 filas, 0 payload, `training_authorized=false`. Los 653 bytes ZIP y 871 bytes JSON son solo artefactos de control, no corpus. No se midieron bytes remotos ni descargados; staging durable y admisiones nuevas: 0 bytes.
