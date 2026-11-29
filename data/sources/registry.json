@@ -5216,6 +5216,63 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-11-28"
+    },
+    {
+      "id": "Publications Office EU:EuroSciVoc-2025-06-05-distributions-CC-BY-4.0",
+      "url": "https://interoperable-europe.ec.europa.eu/collection/eu-semantic-interoperability-catalogue/solution/euroscivoc",
+      "retrieval_url": "https://op.europa.eu/en/web/eu-vocabularies",
+      "revision": "Interoperable Europe solution record published 2025-06-03 and last updated 2025-06-05. It lists three distributions (EuroSciVoc ADMS, EuroSciVoc.ttl and EuroSciVoc-skos-ap-eu.rdf), each marked CC-BY-4.0. No immutable distribution URI/snapshot or payload SHA-256 has yet been frozen; acquisition remains disabled.",
+      "reported_rows": null,
+      "reported_size": "Not measured; the official solution page describes more than 1,000 taxonomy categories in six languages. No payload acquired and no byte count measured.",
+      "reported_license": "The three listed EuroSciVoc distributions are individually marked Creative Commons Attribution 4.0 International (CC-BY-4.0) by the Interoperable Europe solution record. This distribution-level licence is not treated as blanket permission for upstream OECD FoRD or CORDIS source material.",
+      "spdx_license_identifier": "CC-BY-4.0",
+      "license_exact_allowlist": [
+        "CC-BY-4.0"
+      ],
+      "status": "candidate_discovery_only_distribution_CC_BY_4.0_upstream_FoRD_CORDIS_rights_snapshot_quality_privacy_and_global_g0_pending",
+      "domains": [
+        "scientific taxonomy",
+        "research classification",
+        "science and technology",
+        "multilingual terminology",
+        "research and innovation"
+      ],
+      "language": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "pl",
+        "es"
+      ],
+      "payload_scope": "Discovery scope is limited to the three EuroSciVoc distributions explicitly listed on the Interoperable Europe solution page. No CORDIS project descriptions, beneficiary-submitted text, third-party material, logos, branding or unrelated portal assets may be acquired. Even taxonomy keywords remain held until their upstream derivation rights are confirmed.",
+      "attribution": "Publications Office of the European Union, EuroSciVoc. Preserve distribution name, exact release/snapshot, concept identifiers, labels, language tags, definitions, hierarchy, keywords, source citation and all required attribution. Record OECD FoRD and CORDIS provenance separately where applicable.",
+      "rights_caveat": "The official solution page marks all three EuroSciVoc distributions CC-BY-4.0 and identifies the Publications Office as owner. It also says the taxonomy is based on OECD Fields of Research and Development (FoRD), expanded with categories identified from CORDIS research-project content through semi-automated NLP. OECD's open-access policy says CC licences apply to OECD-produced content and third-party material may need separate permission. CORDIS's legal notice applies CC-BY-4.0 to EU-owned editorial content unless otherwise noted, while materials provided by EU-funded beneficiaries remain subject to their grant terms. Therefore the distribution notice is not treated as proof that every upstream FoRD element, beneficiary contribution or extracted keyword is independently cleared. No immutable payload snapshot is currently identified.",
+      "required_checks": [
+        "Resolve and freeze the exact three distribution URIs, release identifiers, package member lists, page metadata, retrieval timestamp, compressed/expanded byte counts and SHA-256 before any download.",
+        "Recheck the item-level CC-BY-4.0 notice on each exact distribution; reject any distribution whose notice changes, is absent or conflicts with the captured record.",
+        "Verify the OECD FoRD source classification version and its exact reuse terms; include only material whose upstream rights permit the intended use and adaptation.",
+        "Trace CORDIS-derived categories and keywords to the relevant project records; distinguish EU-owned editorial material from beneficiary-provided or third-party material governed by grant or separate terms.",
+        "Exclude raw CORDIS project descriptions, beneficiary-submitted text, third-party abstracts, personal contact details, logos and unrelated assets.",
+        "Preserve concept IDs, preferred/alternative labels, language tags, definitions, scope notes, broader/narrower/related relations, version, authorship, attribution and provenance.",
+        "Validate RDF/Turtle, RDF/XML and SKOS-AP-EU structure, encoding, URI integrity, duplicate concepts, dangling relations and language-code consistency.",
+        "Audit samples stratified by language, taxonomy level, subject domain, distribution format and upstream lineage; check translated labels and keyword quality.",
+        "Scan for personal data, sensitive data, secrets, malicious payloads and third-party quotations; quarantine uncertain records.",
+        "Deduplicate exact and approximately against all admitted corpora and every protected validation/test/benchmark/holdout split.",
+        "Require a complete immutable protected-split inventory and successful global G-0 before any training eligibility or admission.",
+        "Keep acquisition_enabled=false, training_authorized=false and count_toward_admitted_bytes=false until all distribution, upstream-rights, snapshot, quality, privacy, deduplication and global G-0 gates pass."
+      ],
+      "evidence_urls": [
+        "https://interoperable-europe.ec.europa.eu/collection/eu-semantic-interoperability-catalogue/solution/euroscivoc",
+        "https://op.europa.eu/en/web/eu-vocabularies",
+        "https://www.oecd.org/en/about/oecd-open-by-default-policy.html",
+        "https://www.oecd.org/en/about/terms-conditions.html",
+        "https://cordis.europa.eu/about/legal/en"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-11-29"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -5268,9 +5325,10 @@
     "2026-11-08 acquisition review: run 42379525699 streamed 780,527 candidate rows / 4,505,001,697 manifest-counted JSONL bytes across 25 completed source slices. No new data admitted. Candidate ZIP 1,860,559,190 bytes (SHA-256 4580efd18cbc11ed2c94947236a3a814b32345fc540a5df6e1550bce01266018); embedded manifest SHA-256 083b0fa38ffd57ec9d78f05d4d2d767d2c30d88f28a1acc2b120744b79b4c39f. Failed source writers left partial files in the artifact despite manifest rows/bytes=0; at least 117,712,976 expanded bytes of partial Spanish-PD-Books shards were confirmed. Entire candidate bundle remains quarantined; do not count partial files or ZIP bytes as admitted.",
     "2026-11-08 source discovery: German Commons has separate named splits with different per-source licenses; only germanpd (CC0), btdrucksachen (CC0) and germanpoliticalspeeches (CC-BY-4.0) are queued, each with exact per-record license checks. BOE consolidated legislation API is a candidate under its 2024 reuse conditions, excluding special-term documents, third-party material and the CC BY-NC-ND Biblioteca Jurídica Digital.",
     "2026-11-08 sample audit: Aya candidate sample lacked language/language_code/annotation_type in the exported source_metadata and included a poem-like full text. Updated collector to preserve allowed metadata while excluding user_id; content rights remain unresolved, so Aya stays candidate-only.",
-    "2026-11-12 acquisition run 43176267906 (group 5/8): 170,000 ephemeral candidate rows / 462,861,425 JSONL bytes in the runner; 4 source shards complete, 1 source failed. Only the 2,721-byte manifest artifact was retained; 0 durable staged bytes and 0 admitted bytes. Per-shard hashes are manifest-reported but cannot be reverified without payload files. Global G-0, near-dedup, holdout, human review, comprehensive PII/secrets/malware checks remain pending."
+    "2026-11-12 acquisition run 43176267906 (group 5/8): 170,000 ephemeral candidate rows / 462,861,425 JSONL bytes in the runner; 4 source shards complete, 1 source failed. Only the 2,721-byte manifest artifact was retained; 0 durable staged bytes and 0 admitted bytes. Per-shard hashes are manifest-reported but cannot be reverified without payload files. Global G-0, near-dedup, holdout, human review, comprehensive PII/secrets/malware checks remain pending.",
+    "2026-11-29 source discovery: EuroSciVoc has three distributions explicitly marked CC-BY-4.0 and describes >1,000 taxonomy categories in EN/FR/DE/IT/PL/ES. It is registered discovery-only because its taxonomy is based on OECD FoRD and enriched from CORDIS project descriptions; OECD third-party material and CORDIS beneficiary/grant rights must be resolved separately. No immutable distribution snapshot or payload hash has been acquired."
   ],
-  "last_candidate_batch": "Run 181 (2026-11-28, group 5/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15255428113; ZIP SHA-256 ea15e4baf19f57b7673946c0fbcfe7b4ea85e644b72eb1cd506aff31e628541d; manifest SHA-256 0a917a1e504cddc4373d3f5d0be3d3b74f24e47d71bc765236bbfcdfa9b658c7.",
+  "last_candidate_batch": "Run 186 (2026-11-29, group 1/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15301681347; ZIP SHA-256 8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38; manifest SHA-256 5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437.",
   "next_candidate_batch": "Do not download any candidate payload until durable private storage or HERETIC_STAGING_PASSPHRASE (at least 32 characters) is configured. Global G-0 remains blocked until every source and protected split is inventoried and audited. Global Voices is a layered CC BY 3.0 article / CC BY 4.0 alignment candidate requiring item-level attribution, third-party and privacy review. ParlaMint.ana 5.0 is a CLARIN.SI CC BY 4.0 candidate requiring national-parliament source-rights and privacy review. Neither is acquisition-enabled or training-authorized.",
   "audit_summary": {
     "run_id": 42288107561,
@@ -5325,15 +5383,15 @@
     "protected_split_inventory_complete": false
   },
   "last_candidate_batch_details": {
-    "run_id": 46125173946,
-    "run_number": 181,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46125173946",
-    "head_sha": "1be95a47f81a8e30f9b81c67d3b1dfd612493789",
-    "created_at": "2026-11-28T08:18:12Z",
-    "updated_at": "2026-11-28T08:18:25Z",
+    "run_id": 46239874913,
+    "run_number": 186,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913",
+    "head_sha": "3a3790b7f66971f9d7fe7e62083ca419460a6345",
+    "created_at": "2026-11-29T07:51:11Z",
+    "updated_at": "2026-11-29T07:51:24Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 5 of 8; storage gate blocked before any download",
-    "source_group": 5,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 1 of 8; public storage gate blocked before any download",
+    "source_group": 1,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5355,21 +5413,20 @@
     "artifact_payload_bytes": 0,
     "artifact_zip_bytes": 653,
     "artifact_manifest_bytes": 871,
-    "artifact_id": 15255428113,
-    "artifact_name": "heretic-open-source-manifest-46125173946-group-5",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46125173946/artifacts/15255428113",
-    "artifact_sha256": "ea15e4baf19f57b7673946c0fbcfe7b4ea85e644b72eb1cd506aff31e628541d",
-    "artifact_digest_source": "GitHub Actions artifact API SHA-256 digest was independently recalculated with sha256sum on the downloaded ZIP and matched.",
-    "artifact_expires_at": "2027-02-26T08:18:12Z",
+    "artifact_id": 15301681347,
+    "artifact_name": "heretic-open-source-manifest-46239874913-group-1",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913/artifacts/15301681347",
+    "artifact_sha256": "8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38",
+    "artifact_digest_source": "GitHub Actions artifact API SHA-256 digest independently recalculated with sha256sum on the downloaded ZIP and matched.",
     "manifest_bytes": 871,
-    "manifest_sha256": "0a917a1e504cddc4373d3f5d0be3d3b74f24e47d71bc765236bbfcdfa9b658c7",
+    "manifest_sha256": "5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437",
     "source_shard_hashes_status": "No shards existed because the storage gate blocked before download; no shard hashes apply.",
     "admitted_rows_added": 0,
     "admitted_bytes_added": 0,
     "training_authorized": false,
     "human_sample_review": "NOT_APPLICABLE; no candidate payload downloaded.",
     "checks": {
-      "storage_preflight": "BLOCKED; HERETIC_STAGING_PASSPHRASE was missing or too short in the job environment for public-repository encrypted staging.",
+      "storage_preflight": "BLOCKED; HERETIC_STAGING_PASSPHRASE was missing or shorter than the required 32 characters in the job environment for public-repository encrypted staging.",
       "payload_downloaded": false,
       "streamed_train_only": "NOT_RUN",
       "exact_dedup_within_source": "NOT_RUN",
@@ -5381,7 +5438,7 @@
       "privacy_secrets_malware": "NOT_RUN",
       "license_review": "NOT_RUN"
     },
-    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-row manifest was uploaded; no payload or samples were retained.",
+    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-row public manifest was uploaded; no payload or samples were retained.",
     "storage_gate": {
       "status": "blocked",
       "required_secret": "HERETIC_STAGING_PASSPHRASE",
@@ -5391,15 +5448,15 @@
     "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted."
   },
   "previous_candidate_batch_details": {
-    "run_id": 46071076162,
-    "run_number": 180,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46071076162",
-    "head_sha": "1be95a47f81a8e30f9b81c67d3b1dfd612493789",
-    "created_at": "2026-11-27T21:33:29Z",
-    "updated_at": "2026-11-27T21:33:47Z",
+    "run_id": 46186586807,
+    "run_number": 185,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807",
+    "head_sha": "3a3790b7f66971f9d7fe7e62083ca419460a6345",
+    "created_at": "2026-11-28T20:28:38Z",
+    "updated_at": "2026-11-28T20:28:48Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 3 of 8; storage gate blocked before any download",
-    "source_group": 3,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 7 of 8; public storage gate blocked before any download",
+    "source_group": 7,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5421,21 +5478,20 @@
     "artifact_payload_bytes": 0,
     "artifact_zip_bytes": 653,
     "artifact_manifest_bytes": 871,
-    "artifact_id": 15232982518,
-    "artifact_name": "heretic-open-source-manifest-46071076162-group-3",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46071076162/artifacts/15232982518",
-    "artifact_sha256": "7655fc1abd5f4f437b0dbbc2297a703a225aa86af31b82b3d0ce9386f68b685b",
-    "artifact_digest_source": "GitHub Actions artifact API SHA-256 digest was independently recalculated with sha256sum on the downloaded ZIP and matched.",
-    "artifact_expires_at": "2027-02-25T21:33:29Z",
+    "artifact_id": 15279663166,
+    "artifact_name": "heretic-open-source-manifest-46186586807-group-7",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807/artifacts/15279663166",
+    "artifact_sha256": "adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185",
+    "artifact_digest_source": "GitHub Actions artifact API SHA-256 digest independently recalculated with sha256sum on the downloaded ZIP and matched.",
     "manifest_bytes": 871,
-    "manifest_sha256": "2829acd2e3d3d88cd5d58aa573fff9cfc9c9067d45dc1035e09e1c190c488b26",
+    "manifest_sha256": "3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992",
     "source_shard_hashes_status": "No shards existed because the storage gate blocked before download; no shard hashes apply.",
     "admitted_rows_added": 0,
     "admitted_bytes_added": 0,
     "training_authorized": false,
     "human_sample_review": "NOT_APPLICABLE; no candidate payload downloaded.",
     "checks": {
-      "storage_preflight": "BLOCKED; HERETIC_STAGING_PASSPHRASE was missing or too short in the job environment for public-repository encrypted staging.",
+      "storage_preflight": "BLOCKED; HERETIC_STAGING_PASSPHRASE was missing or shorter than the required 32 characters in the job environment for public-repository encrypted staging.",
       "payload_downloaded": false,
       "streamed_train_only": "NOT_RUN",
       "exact_dedup_within_source": "NOT_RUN",
@@ -5447,7 +5503,7 @@
       "privacy_secrets_malware": "NOT_RUN",
       "license_review": "NOT_RUN"
     },
-    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-row manifest was uploaded; no payload or samples were retained.",
+    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-row public manifest was uploaded; no payload or samples were retained.",
     "storage_gate": {
       "status": "blocked",
       "required_secret": "HERETIC_STAGING_PASSPHRASE",
@@ -7239,29 +7295,29 @@
     "group_rotation_fix": "Scheduled group index uses ((day_of_year - 1) * 4 + tranche_slot) modulo group_count so four daily slots cover all eight groups exactly once in each 48-hour cycle.",
     "latest_blocked_runs": [
       {
-        "run_id": 46071076162,
-        "run_number": 180,
-        "source_group": 3,
-        "artifact_id": 15232982518,
-        "artifact_sha256": "7655fc1abd5f4f437b0dbbc2297a703a225aa86af31b82b3d0ce9386f68b685b",
-        "manifest_sha256": "2829acd2e3d3d88cd5d58aa573fff9cfc9c9067d45dc1035e09e1c190c488b26"
+        "run_id": 46239874913,
+        "run_number": 186,
+        "source_group": 1,
+        "artifact_id": 15301681347,
+        "artifact_sha256": "8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38",
+        "manifest_sha256": "5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437"
       },
       {
-        "run_id": 46125173946,
-        "run_number": 181,
-        "source_group": 5,
-        "artifact_id": 15255428113,
-        "artifact_sha256": "ea15e4baf19f57b7673946c0fbcfe7b4ea85e644b72eb1cd506aff31e628541d",
-        "manifest_sha256": "0a917a1e504cddc4373d3f5d0be3d3b74f24e47d71bc765236bbfcdfa9b658c7"
+        "run_id": 46186586807,
+        "run_number": 185,
+        "source_group": 7,
+        "artifact_id": 15279663166,
+        "artifact_sha256": "adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185",
+        "manifest_sha256": "3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992"
       }
     ],
-    "last_checked_at": "2026-11-28"
+    "last_checked_at": "2026-11-29"
   },
-  "source_count": 116,
-  "previous_candidate_batch": "Run 180 (2026-11-27, group 3/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15232982518; ZIP SHA-256 7655fc1abd5f4f437b0dbbc2297a703a225aa86af31b82b3d0ce9386f68b685b; manifest SHA-256 2829acd2e3d3d88cd5d58aa573fff9cfc9c9067d45dc1035e09e1c190c488b26.",
+  "source_count": 117,
+  "previous_candidate_batch": "Run 185 (2026-11-28, group 7/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15279663166; ZIP SHA-256 adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185; manifest SHA-256 3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
-    "reviewed_at": "2026-11-28",
+    "reviewed_at": "2026-11-29",
     "source_scoped_audit_run_id": 42362365447,
     "source_scoped_audit_artifact_id": 13570263309,
     "source_scoped_audit_script": "scripts/audit_heretic_training_corpus.py",
@@ -7269,6 +7325,6 @@
     "missing_scope": "There is no complete immutable manifest enumerating every current corpus source and every train/validation/test/benchmark/holdout split. The 120 synthetic diagnostic questions are not the protected evaluation inventory.",
     "reason": "The audit script explicitly states that it audits source-scoped RONIN-IA train artifacts and explicitly supplied candidates; its authorization_scope excludes validation/test/holdout and all other unreviewed candidates. This is not a complete global G-0.",
     "policy": "Do not mark any new source training_eligible or admitted until a complete hashed inventory of all current corpus splits and protected evaluation sets has been audited for exact/approximate duplicates and contamination.",
-    "latest_review_note": "Rechecked main at 1be95a47f81a8e30f9b81c67d3b1dfd612493789, the acquisition workflow/scripts, registry, datasets README, data/datasets, and Drosophila queue on 2026-11-28. The repository tree contains the 10 Drosophila train_candidate JSONL parts and documentation, but still no immutable inventory of every train/validation/test/benchmark/holdout split across the complete source corpus. Scheduled acquisition runs 180 and 181 both stopped at the public storage gate before downloading; G-0 remains blocked."
+    "latest_review_note": "Rechecked main at 3a3790b7f66971f9d7fe7e62083ca419460a6345 on 2026-11-29, including all 21 workflows, acquisition/curation scripts, registry, datasets directory, Drosophila queue and recent Actions runs 185/186. Both scheduled runs stopped at the public storage gate before downloading; the 10 Drosophila JSONL shards remain train_candidate material and no immutable repository-wide inventory of every validation/test/benchmark/holdout split was found. Global G-0 remains blocked; no new candidate is training-authorized."
   }
 }
