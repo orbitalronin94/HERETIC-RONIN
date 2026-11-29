@@ -597,5 +597,21 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIs(source["count_toward_admitted_bytes"], False)
 
 
+
+    def test_euroscivoc_distribution_is_cc_by_but_upstream_lineage_keeps_it_discovery_only(self):
+        source = self.source("Publications Office EU:EuroSciVoc-2025-06-05-distributions-CC-BY-4.0")
+        self.assert_discovery_only(source)
+        self.assertEqual(source["spdx_license_identifier"], "CC-BY-4.0")
+        self.assertEqual(source["license_exact_allowlist"], ["CC-BY-4.0"])
+        self.assertIs(source["acquisition_enabled"], False)
+        self.assertIn("FoRD", source["rights_caveat"])
+        self.assertIn("CORDIS", source["rights_caveat"])
+        self.assertIn("beneficiary", source["rights_caveat"])
+        self.assertIn("immutable", source["revision"])
+        checks = " ".join(source["required_checks"]).casefold()
+        self.assertIn("upstream", checks)
+        self.assertIn("global g-0", checks)
+        self.assertGreaterEqual(len(source["evidence_urls"]), 5)
+
 if __name__ == "__main__":
     unittest.main()
