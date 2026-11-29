@@ -570,3 +570,10 @@ Se incorpora como candidata [Open Multilingual Wordnet](https://omwn.org/) a tra
 No hay licencia global del agregado. Se excluyen los paquetes share-alike, CeCILL-C, ODC-By pendiente, FinnWordNet por conflicto de licencia, Swedish SALDO por versión sin confirmar, licencias WordNet personalizadas pendientes y material derivado de Wiktionary/CLDR. No se ha descargado nada ni se ha inferido que la licencia del código MIT cubra los datos. El registro mantiene `training_authorized=false`, `acquisition_enabled=false` y 0 bytes admitidos.
 
 El siguiente paso, si se resuelven almacenamiento seguro y G-0 global, será un colector por paquete que fije cada LICENSE, cita, fuente upstream y SHA-256, preserve atribución y mantenga cada synset con sus formas relacionadas en un único split.
+
+
+## Curación de bibliotecas — revisión 2026-11-29
+
+- Registro de fuentes: 117 entradas; EuroSciVoc añadido como candidato discovery-only, con tres distribuciones declaradas CC-BY-4.0 y revisión pendiente del linaje OECD FoRD/CORDIS. No se ha descargado ni admitido contenido.
+- [Run 185](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807) y [run 186](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913) terminaron el preflight, pero el storage gate bloqueó la adquisición antes de descargar. Cada uno publicó solo un manifiesto de 871 bytes; payload descargado/admitido: 0 bytes.
+- G-0 global continúa bloqueado por falta de un inventario inmutable completo de todos los splits protegidos validation/test/benchmark/holdout. No se autoriza ninguna nueva fuente para entrenamiento.
