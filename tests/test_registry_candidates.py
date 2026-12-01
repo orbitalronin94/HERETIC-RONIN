@@ -566,8 +566,69 @@ class RegistryCandidateTests(unittest.TestCase):
                 self.assertEqual(record["candidate_jsonl_bytes"], 0)
                 self.assertEqual(record["admitted_bytes_added"], 0)
                 self.assertIs(record["training_authorized"], False)
-        self.assertEqual(self.registry["last_candidate_batch_details"]["run_number"], 186)
-        self.assertEqual(self.registry["previous_candidate_batch_details"]["run_number"], 185)
+        self.assertEqual(self.registry["last_candidate_batch_details"]["run_number"], 191)
+        self.assertEqual(self.registry["previous_candidate_batch_details"]["run_number"], 190)
+
+    def test_scheduled_runs_189_190_and_191_are_reconciled_as_zero_byte_storage_blocks(self):
+        records = {item["run_number"]: item for item in self.registry["historical_candidate_batches"] if item.get("run_number") is not None}
+        expected = {
+            189: {
+                "run_id": 46308519454,
+                "artifact_id": 15328928272,
+                "artifact_sha256": "e68ec869a1e48e0dde5271bcfae4e4485ae05852ed443de95696e939b052742f",
+                "artifact_zip_bytes": 653,
+                "source_group": 3,
+            },
+            190: {
+                "run_id": 46385557280,
+                "artifact_id": 15359828957,
+                "artifact_sha256": "286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f",
+                "artifact_zip_bytes": 653,
+                "source_group": 5,
+            },
+            191: {
+                "run_id": 46564934821,
+                "artifact_id": 15447357835,
+                "artifact_sha256": "0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4",
+                "artifact_zip_bytes": 654,
+                "source_group": 0,
+            },
+        }
+        for number, values in expected.items():
+            with self.subTest(run=number):
+                record = records[number]
+                for key, value in values.items():
+                    self.assertEqual(record[key], value)
+                self.assertEqual(record["status"], "blocked_storage_gate")
+                self.assertEqual(record["storage_gate_status"], "blocked")
+                self.assertEqual(record["candidate_rows"], 0)
+                self.assertEqual(record["candidate_jsonl_bytes"], 0)
+                self.assertEqual(record["admitted_bytes_added"], 0)
+                self.assertIs(record["training_authorized"], False)
+
+        last = self.registry["last_candidate_batch_details"]
+        previous = self.registry["previous_candidate_batch_details"]
+        self.assertEqual(last["run_number"], 191)
+        self.assertEqual(last["run_id"], 46564934821)
+        self.assertEqual(previous["run_number"], 190)
+        self.assertEqual(previous["run_id"], 46385557280)
+        for batch in (last, previous):
+            self.assertEqual(batch["candidate_rows"], 0)
+            self.assertEqual(batch["candidate_jsonl_bytes"], 0)
+            self.assertIsNone(batch["remote_bytes_announced"])
+            self.assertEqual(batch["remote_bytes_downloaded"], 0)
+            self.assertIsNone(batch["compressed_source_bytes"])
+            self.assertEqual(batch["downloaded_jsonl_bytes_in_runner"], 0)
+            self.assertEqual(batch["retained_payload_bytes"], 0)
+            self.assertEqual(batch["admitted_bytes_added"], 0)
+            self.assertIs(batch["training_authorized"], False)
+            self.assertIs(batch["checks"]["payload_downloaded"], False)
+            self.assertEqual(batch["storage_gate"]["status"], "blocked")
+            self.assertIsNone(batch["manifest_bytes"])
+            self.assertIsNone(batch["manifest_sha256"])
+        self.assertEqual(last["artifact_zip_bytes"], 654)
+        self.assertEqual(previous["artifact_zip_bytes"], 653)
+
 
     def test_scheduled_runs_185_and_186_are_historically_reconciled_as_zero_byte_storage_blocks(self):
         records = {item["run_number"]: item for item in self.registry["historical_candidate_batches"] if item.get("run_number") is not None}
