@@ -828,3 +828,16 @@ Se excluyen los paquetes share-alike, CeCILL-C, ODC-By pendiente de revisión, F
 - Antes de adquirir: fijar distribución/versionado y SHA-256, resolver linaje upstream, excluir textos de proyectos y datos personales, revisar muestras por idioma/dominio/formato y superar G-0 global.
 
 **Actions 185 y 186:** ambas completaron el preflight y bloquearon antes de descargar porque el repositorio público no dispone de `HERETIC_STAGING_PASSPHRASE` de al menos 32 caracteres. Runs: https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807 y https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913. Solo se subieron manifiestos públicos de 871 bytes; no hubo payload, staging durable ni admisiones.
+
+
+## Reconciliación de Actions — runs 189–191 (2026-11-29 a 2026-12-01)
+
+- Run [189](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454), grupo 3/8, artifact [15328928272](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454/artifacts/15328928272): ZIP 653 B; digest SHA-256 de GitHub Actions `e68ec869a1e48e0dde5271bcfae4e4485ae05852ed443de95696e939b052742f`.
+- Run [190](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280), grupo 5/8, artifact [15359828957](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280/artifacts/15359828957): ZIP 653 B; digest `286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f`.
+- Run [191](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821), grupo 0/8, artifact [15447357835](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821/artifacts/15447357835): ZIP 654 B; digest `0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4`.
+
+En las tres ejecuciones, el repositorio público no tenía configurado `HERETIC_STAGING_PASSPHRASE`; el preflight bloqueó antes de contactar las fuentes. Los artifacts son solo manifiestos de bloqueo; no se midieron bytes remotos ni se descargó payload. Descargados/comprimidos/expandidos/staged/admitidos: 0 bytes. Los digests citados son los que publicó Actions y no se recalcularon descargando los ZIP en esta revisión.
+
+G-0 global sigue bloqueado por inventario incompleto de validation/test/benchmark/holdout. Total admitido sin cambios: **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. No se ha entrenado ni modificado el modelo.
+
+La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) de 100 bibliotecas sigue sin fusionar: no aporta licencias reales por payload/upstream y elimina el storage gate cifrado, por lo que su adquisición no debe ejecutarse.
