@@ -334,18 +334,18 @@ class RegistryCandidateTests(unittest.TestCase):
     def test_latest_scheduled_acquisitions_are_verified_zero_byte_storage_blocks(self):
         last = self.registry["last_candidate_batch_details"]
         previous = self.registry["previous_candidate_batch_details"]
-        self.assertEqual(last["run_id"], 46239874913)
-        self.assertEqual(last["run_number"], 186)
-        self.assertEqual(previous["run_id"], 46186586807)
-        self.assertEqual(previous["run_number"], 185)
-        self.assertEqual(last["source_group"], 1)
-        self.assertEqual(previous["source_group"], 7)
-        self.assertEqual(last["artifact_id"], 15301681347)
-        self.assertEqual(previous["artifact_id"], 15279663166)
-        self.assertEqual(last["artifact_sha256"], "8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38")
-        self.assertEqual(previous["artifact_sha256"], "adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185")
-        self.assertEqual(last["manifest_sha256"], "5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437")
-        self.assertEqual(previous["manifest_sha256"], "3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992")
+        self.assertEqual(last["run_id"], 46564934821)
+        self.assertEqual(last["run_number"], 191)
+        self.assertEqual(previous["run_id"], 46385557280)
+        self.assertEqual(previous["run_number"], 190)
+        self.assertEqual(last["source_group"], 0)
+        self.assertEqual(previous["source_group"], 5)
+        self.assertEqual(last["artifact_id"], 15447357835)
+        self.assertEqual(previous["artifact_id"], 15359828957)
+        self.assertEqual(last["artifact_sha256"], "0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4")
+        self.assertEqual(previous["artifact_sha256"], "286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f")
+        self.assertIsNone(last["manifest_sha256"])
+        self.assertIsNone(previous["manifest_sha256"])
         history = {batch["run_number"]: batch for batch in self.registry["historical_candidate_batches"] if batch.get("run_number") is not None}
         self.assertEqual(history[149]["artifact_id"], 14770830618)
         self.assertEqual(history[150]["artifact_id"], 14800025470)
@@ -354,14 +354,17 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertEqual(history[165]["artifact_id"], 15156090956)
         self.assertEqual(history[166]["artifact_id"], 15184268031)
         self.assertEqual(history[180]["artifact_id"], 15232982518)
+        self.assertEqual(history[181]["artifact_id"], 15255428113)
         self.assertEqual(history[185]["artifact_id"], 15279663166)
         self.assertEqual(history[186]["artifact_id"], 15301681347)
-        self.assertEqual(history[181]["artifact_id"], 15255428113)
+        self.assertEqual(history[189]["artifact_id"], 15328928272)
+        self.assertEqual(history[190]["artifact_id"], 15359828957)
+        self.assertEqual(history[191]["artifact_id"], 15447357835)
         for batch in (last, previous):
             self.assertEqual(batch["candidate_rows"], 0)
             self.assertEqual(batch["candidate_jsonl_bytes"], 0)
             self.assertIsNone(batch["remote_bytes_announced"])
-            self.assertIsNone(batch["remote_bytes_downloaded"])
+            self.assertEqual(batch["remote_bytes_downloaded"], 0)
             self.assertIsNone(batch["compressed_source_bytes"])
             self.assertEqual(batch["downloaded_jsonl_bytes_in_runner"], 0)
             self.assertEqual(batch["retained_payload_bytes"], 0)
@@ -369,9 +372,9 @@ class RegistryCandidateTests(unittest.TestCase):
             self.assertIs(batch["training_authorized"], False)
             self.assertIs(batch["checks"]["payload_downloaded"], False)
             self.assertEqual(batch["storage_gate"]["status"], "blocked")
-            self.assertEqual(batch["manifest_bytes"], 871)
-            self.assertEqual(batch["artifact_zip_bytes"], 653)
-
+            self.assertIsNone(batch["manifest_bytes"])
+        self.assertEqual(last["artifact_zip_bytes"], 654)
+        self.assertEqual(previous["artifact_zip_bytes"], 653)
 
 
     def test_un_parallel_corpus_v10_is_public_domain_six_language_train_only_candidate(self):
