@@ -1,6 +1,6 @@
 # HERETIC-RONIN — biblioteca de datasets
 
-Actualizado: 2026-11-29. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
+Actualizado: 2026-12-01. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
 
 ## Resumen verificable
 
@@ -949,3 +949,29 @@ Estado: discovery-only; adquisición y entrenamiento desactivados; 0 filas y 0 b
 - [Run 186, grupo 1/8](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913): preflight correcto, bloqueado por almacenamiento; artefacto [15301681347](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913/artifacts/15301681347), ZIP 653 bytes, SHA-256 `8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38`; manifiesto JSON 871 bytes, SHA-256 `5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437`.
 
 Ambos manifiestos se descargaron y verificaron: `blocked_storage_gate`, `sources=[]`, 0 filas, 0 payload, `training_authorized=false`. Los 653 bytes ZIP y 871 bytes JSON son solo artefactos de control, no corpus. No se midieron bytes remotos ni descargados; staging durable y admisiones nuevas: 0 bytes.
+
+
+## Reconciliación de Actions — runs 189–191 (2026-11-29 a 2026-12-01)
+
+Las tres ejecuciones programadas terminaron con conclusión `success` porque el preflight registró correctamente el bloqueo; no significa que se adquirieran datos.
+
+- [Run 189](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454), grupo 3/8, artifact [15328928272](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454/artifacts/15328928272): ZIP 653 bytes; digest SHA-256 publicado por GitHub Actions: `e68ec869a1e48e0dde5271bcfae4e4485ae05852ed443de95696e939b052742f`.
+- [Run 190](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280), grupo 5/8, artifact [15359828957](https://github.com/orbitalronin94/HERETIC-RONIN/HERETIC-RONIN/actions/runs/46385557280/artifacts/15359828957): ZIP 653 bytes; digest SHA-256 publicado por GitHub Actions: `286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f`.
+- [Run 191](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821), grupo 0/8, artifact [15447357835](https://github.com/orbitalronin94/HERETIC-RONIN/HERETIC-RONIN/actions/runs/46564934821/artifacts/15447357835): ZIP 654 bytes; digest SHA-256 publicado por GitHub Actions: `0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4`.
+
+Los logs de adquisición confirman `REPOSITORY_PRIVATE=false`, `HERETIC_STAGING_PASSPHRASE` vacío y `blocked_storage_gate`. No se descargó payload ni se ejecutaron streaming, revisión de muestras, deduplicación, análisis de privacidad/seguridad o G-0. Los digests anteriores son los publicados por GitHub Actions; en esta revisión no se descargaron los ZIP para recalcularlos y no se dispone de SHA-256 separado del JSON interno.
+
+| Magnitud | Resultado de runs 189–191 |
+|---|---:|
+| Bytes remotos anunciados/medidos | No medidos |
+| Bytes de payload descargados | 0 |
+| Bytes de payload comprimidos/expandidos | 0 |
+| Bytes JSONL en runner / staging durable | 0 / 0 |
+| Filas candidatas / admitidas nuevas | 0 / 0 |
+| Bytes admitidos nuevos | **0** |
+
+El artefacto de 653/654 bytes es solo el manifiesto público de bloqueo, no un corpus. G-0 global sigue bloqueado por el inventario incompleto de todos los splits protegidos. Inventario admitido sin cambios: **260.971 documentos / 703.593.871 bytes (671,0 MiB), 0,140719 % de 500 GB**.
+
+### Revisión de PR #18 — catálogo de 100 bibliotecas
+
+La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) permanece abierta y no se ha fusionado ni ejecutado. La revisión detecta que `scope_approved=true` no acredita licencias ni derechos de los payloads/upstreams; además, el workflow propuesto elimina el storage gate cifrado y publica candidatos sin cifrar en un repositorio público. También faltan G-0, inventario de splits, deduplicación global y controles completos de privacidad/seguridad. Se dejó una [observación de bloqueo](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18#issuecomment-7313360448). No incorporar ni adquirir sus 100 entradas hasta resolver estos puntos fuente por fuente.
