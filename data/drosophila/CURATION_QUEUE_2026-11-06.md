@@ -866,3 +866,9 @@ Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a
 ParlLawSpeech enlaza discursos plenarios, proyectos legislativos y leyes aprobadas de ocho legislaturas europeas. GESIS publica el dataset versionado 1.0.0 bajo CC BY 4.0 (DOI 10.7802/2824); el proyecto informa ~3,09 M discursos, 43.582 bills y 28.124 leyes, con tamaño estimado de ~4 GB. Son cifras del publicador, no bytes adquiridos.
 
 **Discovery-only; 0 descargas y 0 bytes admitidos.** La licencia del registro GESIS no sustituye la revisión de derechos de las fuentes parlamentarias originales por jurisdicción y tipo documental. Revisar además speaker metadata/PII, terceros, archivos RDS, hashes por ZIP y miembro, UTF-8, calidad, solapamiento con ParlaMint y contaminación de todos los splits protegidos. No asignar train por defecto: el registro GESIS no aporta un split global universal. `acquisition_enabled=false`, `training_authorized=false` hasta completar cada gate y G-0.
+
+## Candidato ParlEE V4 — Harvard Dataverse V1 (2026-12-02)
+
+ParlEE V4 (DOI 10.7910/DVN/TLKVWY, V1) declara CC0 1.0 en Harvard Dataverse. Cubre ocho cámaras legislativas (Bulgaria, Dinamarca, Estonia, Grecia, Letonia, Lituania, Malta y Polonia), 2009–2019, con aproximadamente 18 millones de segmentos de discurso a nivel de frase. Dataverse lista un ZIP de 5,3 GB; no se ha descargado ni medido.
+
+**Discovery-only; 0 descargas y 0 bytes admitidos.** Resolver derechos upstream por parlamento, PII de speaker/party, hash SHA-256 por CSV, encoding/schema/calidad, muestras estratificadas y deduplicación frente a ParlaMint, ParlLawSpeech y versiones anteriores. No asumir que todas las filas son train; G-0 global incompleto. `acquisition_enabled=false`, `training_authorized=false`.
