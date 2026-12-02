@@ -1012,3 +1012,14 @@ ScienceVerse y Papers conservan gates de contaminación benchmark/holdout pendie
 - **Estado:** candidato discovery-only. Sin payload descargado, sin hashes de archivos, sin split train autorizado y sin bytes admitidos.
 - **Bloqueos:** derechos por jurisdicción/documento, datos personales de oradores, terceros, solapamiento con ParlaMint y otros corpus parlamentarios, validación RDS/UTF-8/calidad, deduplicación y G-0 global incompleto.
 - **Regla:** mantener `acquisition_enabled=false` y `training_authorized=false` hasta fijar cada ZIP/RDS con SHA-256, resolver los derechos upstream, auditar muestras estratificadas y superar todos los controles globales.
+
+## Candidato multilingüe — ParlEE V4, Harvard Dataverse (2026-12-02)
+
+- **Versión:** Dataverse V1, DOI [10.7910/DVN/TLKVWY](https://doi.org/10.7910/DVN/TLKVWY), publicada 2024-02-12.
+- **Licencia declarada en Dataverse:** CC0 1.0. La autorización del registro no sustituye la comprobación de derechos de las transcripciones upstream de cada parlamento.
+- **Cobertura:** Bulgaria, Dinamarca, Estonia, Grecia, Letonia, Lituania, Malta y Polonia; 2009–2019; aproximadamente 18 millones de segmentos de discurso a nivel de frase.
+- **Idiomas:** bg, da, et, el, lv, lt, mt, pl.
+- **Tamaño publicado:** ZIP 5,3 GB y tamaños por CSV; no medidos ni admitidos.
+- **Estado:** discovery-only, sin descarga ni hashes SHA-256 de payload.
+- **Bloqueos:** derechos por jurisdicción, privacidad de nombres/partidos, integridad CSV/UTF-8, calidad y muestreo estratificado, solapamiento con ParlaMint/ParlLawSpeech/otras versiones ParlEE, deduplicación global y G-0.
+- **Regla:** `acquisition_enabled=false` y `training_authorized=false` hasta completar todos los gates.
