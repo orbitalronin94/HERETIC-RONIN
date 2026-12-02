@@ -596,3 +596,9 @@ La ejecución programada [195](https://github.com/orbitalronin94/HERETIC-RONIN/a
 El artifact público [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026) contiene únicamente `OPEN-SOURCE-MANIFEST.json`: ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`; manifiesto JSON 871 bytes, SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon independientemente tras descargar el artifact y se verificó que el ZIP solo contiene ese JSON.
 
 El manifiesto declara `blocked_storage_gate`, `sources=[]`, 0 filas y `training_authorized=false`. Bytes remotos: no medidos; payload descargado/comprimido/expandido/staged/admitido: **0**. El total admitido permanece en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global sigue bloqueado por el inventario incompleto de todos los splits protegidos.
+
+## Evidencia parcial de splits protegidos — RONIN-IA main
+
+Revisión de solo lectura fijada al commit [`139d49ac9e576bfe410e7e7a1755db7c558a26fd`](https://github.com/orbitalronin94/RONIN-IA/commit/139d49ac9e576bfe410e7e7a1755db7c558a26fd). Su `data/datasets/libraries/manifest-64.json` declara 32 dominios × 64 bibliotecas, **0 documentos / 0 bytes Level-A estrictos**, 0 bibliotecas completas y 0 bibliotecas training-eligible; `global_g0=FAIL`.
+
+Splits protegidos ya identificados en los manifiestos fijados: CoVoST2 validation 34.051 / test 33.678; literatura-es validation 18 / test 18; Mathlib4 validation 91 / test 108; MMLU-Pro validation 70 / test 12.032 (revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be`); benchmark interno `benchmarks/domains_v1.jsonl` (23 filas). ScienceVerse y Papers mantienen pendiente la contaminación global benchmark/holdout. Estos datos son un inventario parcial, no una autorización de entrenamiento ni un G-0 completo.
