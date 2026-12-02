@@ -772,5 +772,24 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIn("MMLU-Pro", splits)
         self.assertIn("internal-domains-benchmark", splits)
 
+
+    def test_parlee_v4_dataverse_cc0_is_candidate_only_with_upstream_rights_and_overlap_gates(self):
+        source = self.source("HarvardDataverse:ParlEE-V4-10.7910-DVN-TLKVWY-CC0-1.0")
+        self.assert_discovery_only(source)
+        self.assertEqual(source["spdx_license_identifier"], "CC0-1.0")
+        self.assertEqual(source["license_exact_allowlist"], ["CC0-1.0"])
+        self.assertIn("10.7910/DVN/TLKVWY", source["revision"])
+        self.assertIn("V1", source["revision"])
+        self.assertIn("eight parliamentary chambers", source["rights_caveat"])
+        self.assertIn("upstream", source["rights_caveat"])
+        self.assertIs(source["acquisition_enabled"], False)
+        self.assertEqual(source["language"], ["bg", "da", "et", "el", "lv", "lt", "mt", "pl"])
+        checks = " ".join(source["required_checks"])
+        self.assertIn("ParlaMint 5.0", checks)
+        self.assertIn("ParlLawSpeech", checks)
+        self.assertIn("global G-0", checks)
+        self.assertEqual(len(source["source_coverage"]["files"]), 9)
+        self.assertGreaterEqual(len(source["evidence_urls"]), 4)
+
 if __name__ == "__main__":
     unittest.main()

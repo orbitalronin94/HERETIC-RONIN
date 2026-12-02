@@ -623,3 +623,9 @@ Inspección de solo lectura fijada a [RONIN-IA commit 139d49a](https://github.co
 Splits protegidos conocidos: CoVoST2 270.244 train / 34.051 validation / 33.678 test; literatura española 608 / 18 / 18; Mathlib4 8.498 / 91 / 108; seis documentos NASA individualmente revisados en train (2 v1 + 4 v2), mientras que el paquete NASA public-use contiene 824 registros (813 scoped, 11 held) y sigue training-ineligible; ScienceVerse 7.403 source / 7.365 scoped / 7.103 train / 262 held (426.975.945 bytes train), con near-dedup y benchmark/holdout pendientes; Papers 9 documentos / 750.857 bytes con autorización solo para entrenamiento interno; MMLU-Pro validation 70 / test 12.032; benchmark interno `domains_v1.jsonl` 23 filas.
 
 **G-0 permanece bloqueado:** la cobertura no incluye todos los repositorios, ramas, fuentes candidatas ni conjuntos protegidos, y no existe todavía un manifiesto global completo con hashes. No se autoriza ninguna nueva fuente.
+
+## New multilingual source discovery — ParlEE V4 (2026-12-02; candidate only)
+
+[ParlEE plenary speeches V4](https://doi.org/10.7910/DVN/TLKVWY), Harvard Dataverse V1, declares CC0 1.0. It reports approximately 18 million sentence-level parliamentary speech records from Bulgaria, Denmark, Estonia, Greece, Latvia, Lithuania, Malta and Poland (2009–2019). Dataverse lists a 5.3 GB ZIP; this is a publisher-reported size, not a measured download or admission.
+
+The candidate is **discovery-only**. Upstream transcript rights must be resolved separately for each parliament; speaker/party metadata requires privacy review; ParlaMint/ParlLawSpeech/earlier ParlEE overlap, exact file hashes, CSV integrity, language/quality sampling and global G-0 remain pending. No payload was downloaded: `acquisition_enabled=false`, `training_authorized=false`, admitted bytes 0.
