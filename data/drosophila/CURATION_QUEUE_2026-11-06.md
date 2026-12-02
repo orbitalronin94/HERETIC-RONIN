@@ -841,3 +841,11 @@ En las tres ejecuciones, el repositorio público no tenía configurado `HERETIC_
 G-0 global sigue bloqueado por inventario incompleto de validation/test/benchmark/holdout. Total admitido sin cambios: **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. No se ha entrenado ni modificado el modelo.
 
 La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) de 100 bibliotecas sigue sin fusionar: no aporta licencias reales por payload/upstream y elimina el storage gate cifrado, por lo que su adquisición no debe ejecutarse.
+
+## Reconciliación de Actions — run 195 (2026-12-02)
+
+La [run 195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776), grupo 4/8, completó el preflight y bloqueó antes de descargar porque el repositorio es público y no se proporcionó `HERETIC_STAGING_PASSPHRASE` con al menos 32 caracteres.
+
+Artifact [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026): ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`. El ZIP contiene únicamente `OPEN-SOURCE-MANIFEST.json` (871 bytes), SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon de forma independiente.
+
+El manifiesto declara `blocked_storage_gate`, `sources=[]`, cero filas y `training_authorized=false`. No se midieron bytes remotos; descargados/comprimidos/expandidos/staged/admitidos: 0 bytes. G-0 global sigue bloqueado; no se ha entrenado ni modificado el modelo.
