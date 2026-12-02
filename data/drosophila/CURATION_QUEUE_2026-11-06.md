@@ -828,3 +828,28 @@ Se excluyen los paquetes share-alike, CeCILL-C, ODC-By pendiente de revisión, F
 - Antes de adquirir: fijar distribución/versionado y SHA-256, resolver linaje upstream, excluir textos de proyectos y datos personales, revisar muestras por idioma/dominio/formato y superar G-0 global.
 
 **Actions 185 y 186:** ambas completaron el preflight y bloquearon antes de descargar porque el repositorio público no dispone de `HERETIC_STAGING_PASSPHRASE` de al menos 32 caracteres. Runs: https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807 y https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913. Solo se subieron manifiestos públicos de 871 bytes; no hubo payload, staging durable ni admisiones.
+
+
+## Reconciliación de Actions — runs 189–191 (2026-11-29 a 2026-12-01)
+
+- Run [189](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454), grupo 3/8, artifact [15328928272](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454/artifacts/15328928272): ZIP 653 B; digest SHA-256 de GitHub Actions `e68ec869a1e48e0dde5271bcfae4e4485ae05852ed443de95696e939b052742f`.
+- Run [190](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280), grupo 5/8, artifact [15359828957](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280/artifacts/15359828957): ZIP 653 B; digest `286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f`.
+- Run [191](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821), grupo 0/8, artifact [15447357835](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821/artifacts/15447357835): ZIP 654 B; digest `0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4`.
+
+En las tres ejecuciones, el repositorio público no tenía configurado `HERETIC_STAGING_PASSPHRASE`; el preflight bloqueó antes de contactar las fuentes. Los artifacts son solo manifiestos de bloqueo; no se midieron bytes remotos ni se descargó payload. Descargados/comprimidos/expandidos/staged/admitidos: 0 bytes. Los digests citados son los que publicó Actions y no se recalcularon descargando los ZIP en esta revisión.
+
+G-0 global sigue bloqueado por inventario incompleto de validation/test/benchmark/holdout. Total admitido sin cambios: **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. No se ha entrenado ni modificado el modelo.
+
+La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) de 100 bibliotecas sigue sin fusionar: no aporta licencias reales por payload/upstream y elimina el storage gate cifrado, por lo que su adquisición no debe ejecutarse.
+
+## Reconciliación de Actions — run 195 (2026-12-02)
+
+La [run 195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776), grupo 4/8, completó el preflight y bloqueó antes de descargar porque el repositorio es público y no se proporcionó `HERETIC_STAGING_PASSPHRASE` con al menos 32 caracteres.
+
+Artifact [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026): ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`. El ZIP contiene únicamente `OPEN-SOURCE-MANIFEST.json` (871 bytes), SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon de forma independiente.
+
+El manifiesto declara `blocked_storage_gate`, `sources=[]`, cero filas y `training_authorized=false`. No se midieron bytes remotos; descargados/comprimidos/expandidos/staged/admitidos: 0 bytes. G-0 global sigue bloqueado; no se ha entrenado ni modificado el modelo.
+
+## Auditoría parcial G-0 — RONIN-IA main (2026-12-02)
+
+Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`. `manifest-64.json` declara 32 dominios × 64 bibliotecas, 0 documentos/bytes Level-A estrictos, 0 bibliotecas training-eligible y G-0 FAIL. Splits protegidos identificados: CoVoST2 validation 34.051/test 33.678; literatura-es 18/18; Mathlib4 91/108; MMLU-Pro validation 70/test 12.032 en revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be`; benchmark interno 23 filas. ScienceVerse y Papers siguen con contaminación benchmark/holdout PENDING. La cobertura no es completa y no autoriza admisiones; G-0 sigue bloqueado.

@@ -577,3 +577,28 @@ El siguiente paso, si se resuelven almacenamiento seguro y G-0 global, será un 
 - Registro de fuentes: 117 entradas; EuroSciVoc añadido como candidato discovery-only, con tres distribuciones declaradas CC-BY-4.0 y revisión pendiente del linaje OECD FoRD/CORDIS. No se ha descargado ni admitido contenido.
 - [Run 185](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46186586807) y [run 186](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46239874913) terminaron el preflight, pero el storage gate bloqueó la adquisición antes de descargar. Cada uno publicó solo un manifiesto de 871 bytes; payload descargado/admitido: 0 bytes.
 - G-0 global continúa bloqueado por falta de un inventario inmutable completo de todos los splits protegidos validation/test/benchmark/holdout. No se autoriza ninguna nueva fuente para entrenamiento.
+
+
+## Reconciliación de adquisición — runs 189–191 (2026-11-29 a 2026-12-01)
+
+Las runs programadas [189](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454), [190](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280) y [191](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821) (grupos 3/8, 5/8 y 0/8) terminaron con `success` porque registraron correctamente el bloqueo del preflight. En las tres, el repositorio es público y `HERETIC_STAGING_PASSPHRASE` estaba vacío: no se descargó ningún payload y el job de validación quedó omitido.
+
+Artifacts públicos de manifiesto: [15328928272](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46308519454/artifacts/15328928272), [15359828957](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46385557280/artifacts/15359828957) y [15447357835](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821/artifacts/15447357835), con tamaños ZIP de 653, 653 y 654 bytes. Los SHA-256 publicados por GitHub Actions son, respectivamente, `e68ec869a1e48e0dde5271bcfae4e4485ae05852ed443de95696e939b052742f`, `286cce39dcba7cecbf3f05f59b04fb27cb5f1f243be9f51f6d394b020a2f241f` y `0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4`. Son digests de artifact proporcionados por Actions, no hashes de shards ni de corpus; no se recalcularon descargando los ZIP en esta revisión.
+
+Bytes remotos: no medidos; payload descargado/comprimido/expandido: 0; staging durable: 0; nuevas admisiones: 0 documentos / 0 bytes. El inventario sigue en **260.971 documentos / 703.593.871 bytes**, equivalente a **0,140719 %** del objetivo de 500 GB. G-0 global continúa bloqueado por falta de un manifiesto inmutable completo de todos los splits protegidos.
+
+La [PR #18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18), que propone 100 bibliotecas adicionales, no se ha fusionado ni ejecutado: su aprobación genérica de alcance interno no sustituye los derechos reales de cada payload/upstream y su workflow elimina el almacenamiento cifrado, exponiendo candidatos en artifacts públicos. Se ha dejado una observación de bloqueo en [el hilo de la PR](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18#issuecomment-7313360448).
+
+## Reconciliación de adquisición — run 195 (2026-12-02)
+
+La ejecución programada [195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776), grupo 4/8, terminó con `success` porque el preflight registró correctamente el bloqueo de almacenamiento. El job `validate` quedó omitido; no se ejecutó adquisición.
+
+El artifact público [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026) contiene únicamente `OPEN-SOURCE-MANIFEST.json`: ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`; manifiesto JSON 871 bytes, SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon independientemente tras descargar el artifact y se verificó que el ZIP solo contiene ese JSON.
+
+El manifiesto declara `blocked_storage_gate`, `sources=[]`, 0 filas y `training_authorized=false`. Bytes remotos: no medidos; payload descargado/comprimido/expandido/staged/admitido: **0**. El total admitido permanece en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global sigue bloqueado por el inventario incompleto de todos los splits protegidos.
+
+## Evidencia parcial de splits protegidos — RONIN-IA main
+
+Revisión de solo lectura fijada al commit [`139d49ac9e576bfe410e7e7a1755db7c558a26fd`](https://github.com/orbitalronin94/RONIN-IA/commit/139d49ac9e576bfe410e7e7a1755db7c558a26fd). Su `data/datasets/libraries/manifest-64.json` declara 32 dominios × 64 bibliotecas, **0 documentos / 0 bytes Level-A estrictos**, 0 bibliotecas completas y 0 bibliotecas training-eligible; `global_g0=FAIL`.
+
+Splits protegidos ya identificados en los manifiestos fijados: CoVoST2 validation 34.051 / test 33.678; literatura-es validation 18 / test 18; Mathlib4 validation 91 / test 108; MMLU-Pro validation 70 / test 12.032 (revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be`); benchmark interno `benchmarks/domains_v1.jsonl` (23 filas). ScienceVerse y Papers mantienen pendiente la contaminación global benchmark/holdout. Estos datos son un inventario parcial, no una autorización de entrenamiento ni un G-0 completo.
