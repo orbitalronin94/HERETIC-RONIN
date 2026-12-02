@@ -5387,6 +5387,91 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-12-02"
+    },
+    {
+      "id": "GESIS:ParlLawSpeech-v1.0.0-CC-BY-4.0",
+      "url": "https://parllawspeech.org/",
+      "retrieval_url": "https://doi.org/10.7802/2824",
+      "upstream_dataset_id": "GESIS SDN-10.7802-2824",
+      "revision": "GESIS Data Archive dataset version 1.0.0, DOI 10.7802/2824 (versioned record). No package payload has been acquired; freeze each country ZIP, every RDS member, retrieval timestamp, exact byte length and SHA-256 before staging.",
+      "reported_rows": null,
+      "reported_size": "Not measured; the project site estimates roughly 4 GB across all release packages. This is a publisher estimate, not an acquired size or an admitted byte count.",
+      "reported_license": "GESIS Data Archive record identifies the version 1.0.0 dataset as CC BY 4.0. This dataset-level licence is recorded as CC-BY-4.0; it does not replace independent verification of upstream parliamentary source rights, third-party components or personal-data conditions for each jurisdiction and document type.",
+      "spdx_license_identifier": "CC-BY-4.0",
+      "license_exact_allowlist": [
+        "CC-BY-4.0"
+      ],
+      "status": "candidate_discovery_only_pending_per_legislature_upstream_rights_snapshot_privacy_quality_and_global_g0",
+      "domains": [
+        "parliamentary debate",
+        "legislative bills",
+        "enacted laws",
+        "public policy",
+        "political communication",
+        "comparative politics",
+        "law",
+        "linguistics"
+      ],
+      "language": [
+        "de",
+        "hr",
+        "cs",
+        "da",
+        "hu",
+        "es",
+        "mul"
+      ],
+      "language_scope_note": "The release covers Austria (de), Croatia (hr), Czechia (cs), Denmark (da), Germany (de), Hungary (hu), Spain (es) and the European Parliament (multilingual). Detect and record language per record; do not infer language counts from the country list.",
+      "source_coverage": {
+        "legislatures": [
+          "Austria Nationalrat",
+          "Croatia Hrvatski sabor",
+          "Czechia Poslanecká sněmovna",
+          "Denmark Folketing",
+          "Germany Bundestag",
+          "Hungary Országgyűlés",
+          "Spain Congreso de los Diputados",
+          "European Parliament"
+        ],
+        "document_types": [
+          "plenary speeches",
+          "legislative bills",
+          "adopted laws"
+        ],
+        "publisher_reported_counts": {
+          "speeches": "approximately 3.09 million",
+          "bills": 43582,
+          "laws": 28124
+        },
+        "temporal_coverage": "Per legislature as stated on the project site; approximately 1994–2024 overall, with jurisdiction-specific start/end years."
+      },
+      "rights_caveat": "GESIS identifies the dataset release as CC BY 4.0. Because the corpus aggregates parliamentary source documents from eight legislatures, do not treat the repository-level licence as proof that every upstream transcript, bill, law, embedded quotation or third-party component is independently cleared for commercial adaptation and machine-learning training. Resolve rights per jurisdiction, document type and record; exclude unresolved third-party material, personal/sensitive data without a documented basis, withdrawn records and incompatible terms.",
+      "payload_scope": "Candidate scope is limited to the three text corpora (speeches, bills and laws) in GESIS ParlLawSpeech v1.0.0. Exclude site images, illustrations, photos, attachments and unrelated website material. No payload downloaded.",
+      "attribution": "Schwalbach, Jan; Hetzer, Lukas; Proksch, Sven-Oliver; Rauh, Christian; Sebők, Miklós (2025): ParlLawSpeech. GESIS, Cologne. Data file version 1.0.0. DOI: 10.7802/2824. CC BY 4.0. Preserve the relevant legislature's source citation and document identifier for each record.",
+      "split_policy": "The GESIS record does not provide a universal training/validation/test split. Do not treat all records as train by default. Preserve any source-provided evaluation partitions; assign only explicitly reviewed train records after complete global G-0 and protected-split contamination checks.",
+      "required_checks": [
+        "Use only GESIS ParlLawSpeech dataset version 1.0.0, DOI 10.7802/2824; verify the versioned GESIS record and its exact CC BY 4.0 notice before any acquisition.",
+        "Before staging, freeze each country package URL, exact response bytes, retrieval timestamp, archive member list, per-file byte length and SHA-256; hash every extracted RDS file separately.",
+        "Verify the upstream rights of Austria Nationalrat, Croatia Hrvatski sabor, Czechia Poslanecká sněmovna, Denmark Folketing, Germany Bundestag, Hungary Országgyűlés, Spain Congreso de los Diputados and the European Parliament separately.",
+        "Resolve rights separately for speeches, bills and enacted laws; the GESIS dataset-level CC BY 4.0 label must not substitute for upstream source or third-party clearance.",
+        "Exclude images, photos, illustrations, attachments, embedded third-party works and records with incompatible or unresolved terms.",
+        "Review speaker names and other personal data; retain identifiable or sensitive information only where a documented lawful basis and project policy permit it.",
+        "Preserve author attribution, GESIS DOI/version, legislature, document type, source URL/ID, date, language, party/speaker metadata where lawful, linking key, licence, revision and SHA-256.",
+        "Parse RDS deterministically, validate schemas, UTF-8, row counts, document completeness, language, quality and archive integrity; audit stratified samples by legislature, document type, language, year and format.",
+        "Cross-deduplicate against ParlaMint, existing parliamentary corpora, source records and the full local corpus; check exact and approximate matches against every validation/test/benchmark/holdout split.",
+        "Require complete global G-0, privacy/secrets/malware checks and human sample sign-off before training eligibility; keep acquisition_enabled=false and training_authorized=false until all gates pass."
+      ],
+      "evidence_urls": [
+        "https://parllawspeech.org/",
+        "https://parllawspeech.org/about",
+        "https://search.gesis.org/research_data/SDN-10.7802-2824",
+        "https://doi.org/10.7802/2824",
+        "https://doi.org/10.1038/s41597-026-08335-4"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-02"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -5441,7 +5526,8 @@
     "2026-11-08 sample audit: Aya candidate sample lacked language/language_code/annotation_type in the exported source_metadata and included a poem-like full text. Updated collector to preserve allowed metadata while excluding user_id; content rights remain unresolved, so Aya stays candidate-only.",
     "2026-11-12 acquisition run 43176267906 (group 5/8): 170,000 ephemeral candidate rows / 462,861,425 JSONL bytes in the runner; 4 source shards complete, 1 source failed. Only the 2,721-byte manifest artifact was retained; 0 durable staged bytes and 0 admitted bytes. Per-shard hashes are manifest-reported but cannot be reverified without payload files. Global G-0, near-dedup, holdout, human review, comprehensive PII/secrets/malware checks remain pending.",
     "2026-11-29 source discovery: EuroSciVoc has three distributions explicitly marked CC-BY-4.0 and describes >1,000 taxonomy categories in EN/FR/DE/IT/PL/ES. It is registered discovery-only because its taxonomy is based on OECD FoRD and enriched from CORDIS project descriptions; OECD third-party material and CORDIS beneficiary/grant rights must be resolved separately. No immutable distribution snapshot or payload hash has been acquired.",
-    "2026-12-02 rights discovery: ILO Research Repository registered discovery-only for first-party text works from 2023-05-03 onward with item-level CC-BY-4.0; no public bulk-export contract identified. World Bank Documents & Reports API rejected/blocked under current non-commercial API and no-derivatives/default terms; not a new training source."
+    "2026-12-02 rights discovery: ILO Research Repository registered discovery-only for first-party text works from 2023-05-03 onward with item-level CC-BY-4.0; no public bulk-export contract identified. World Bank Documents & Reports API rejected/blocked under current non-commercial API and no-derivatives/default terms; not a new training source.",
+    "2026-12-02 source discovery: GESIS ParlLawSpeech v1.0.0 (DOI 10.7802/2824) is listed CC BY 4.0 and covers ~3.09M speeches, 43,582 bills and 28,124 laws across eight European legislatures. Registered discovery-only; per-jurisdiction/document-type upstream rights, personal-data review, archive hashes, ParlaMint overlap and global G-0 remain pending. No payload acquired or admitted."
   ],
   "last_candidate_batch": "Run 195 (2026-12-02, group 4/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15567530026; ZIP 653 bytes, SHA-256 7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c; manifest 871 bytes, SHA-256 3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec.",
   "next_candidate_batch": "Do not download any candidate payload until durable private storage or HERETIC_STAGING_PASSPHRASE (at least 32 characters) is configured. Global G-0 remains blocked until every source and protected split is inventoried and audited. Global Voices is a layered CC BY 3.0 article / CC BY 4.0 alignment candidate requiring item-level attribution, third-party and privacy review. ParlaMint.ana 5.0 is a CLARIN.SI CC BY 4.0 candidate requiring national-parliament source-rights and privacy review. Neither is acquisition-enabled or training-authorized.",
@@ -7562,7 +7648,7 @@
     ],
     "last_checked_at": "2026-12-02"
   },
-  "source_count": 119,
+  "source_count": 120,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
