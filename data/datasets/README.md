@@ -982,3 +982,17 @@ La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) permanece a
 - El ZIP contiene solo `OPEN-SOURCE-MANIFEST.json` (871 bytes), SHA-256 verificado `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Manifiesto: `blocked_storage_gate`, `sources=[]`, 0 filas, `training_authorized=false`.
 - No se midieron bytes remotos. Payload descargado, comprimido, expandido, staged y admitido: **0 bytes**. El job de validación fue omitido porque el evento era `schedule`.
 - Total admitido sin cambios: **260.971 documentos / 703.593.871 bytes**, equivalente a **0,140719 %** del objetivo de 500 GB. G-0 global continúa bloqueado.
+
+## Evidencia parcial de splits protegidos — RONIN-IA main
+
+Fuente de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`. El manifiesto de 64 bibliotecas declara 32 dominios, 64 bibliotecas, 0 documentos/bytes Level-A estrictos y 0 bibliotecas training-eligible; G-0 = FAIL.
+
+| Partición protegida | Validation | Test | Evidencia |
+|---|---:|---:|---|
+| CoVoST2 | 34.051 | 33.678 | manifest source-scoped |
+| Literatura española | 18 | 18 | `literature-es-v1/manifest.json` |
+| Mathlib4 | 91 | 108 | `mathlib4-v1/manifest.json` |
+| MMLU-Pro | 70 | 12.032 | revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be` |
+| Benchmark interno | — | 23 filas | `benchmarks/domains_v1.jsonl` |
+
+ScienceVerse y Papers conservan gates de contaminación benchmark/holdout pendientes. Este inventario es parcial: no demuestra la cobertura de todos los repositorios, fuentes, splits ni hashes de holdout. G-0 permanece bloqueado; ninguna de estas particiones se incorpora a train.
