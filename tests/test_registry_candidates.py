@@ -382,6 +382,22 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIsNone(previous["manifest_bytes"])
 
 
+    def test_global_g0_remains_blocked_after_partial_external_split_inventory_review(self):
+        g0 = self.registry["global_g0_status"]
+        self.assertEqual(g0["status"], "blocked_incomplete_split_inventory")
+        self.assertEqual(g0["reviewed_at"], "2026-12-02")
+        self.assertIn("139d49ac9e576bfe410e7e7a1755db7c558a26fd", g0["latest_review_note"])
+        self.assertIn("CoVoST2 validation 34,051/test 33,678", g0["latest_review_note"])
+        self.assertIn("MMLU-Pro validation 70/test 12,032", g0["latest_review_note"])
+        self.assertIn("0 strict Level-A documents/bytes", g0["latest_review_note"])
+        storage = self.registry["storage_remediation"]
+        self.assertEqual(storage["last_checked_at"], "2026-12-02")
+        self.assertEqual(storage["latest_blocked_runs"][0]["run_number"], 195)
+        self.assertEqual(storage["latest_blocked_runs"][0]["artifact_manifest_bytes"], 871)
+        self.assertEqual(storage["latest_blocked_runs"][1]["run_number"], 191)
+        self.assertIsNone(storage["latest_blocked_runs"][1]["manifest_sha256"])
+
+
     def test_un_parallel_corpus_v10_is_public_domain_six_language_train_only_candidate(self):
         source = self.source("United Nations:Parallel-Corpus-v1.0-public-domain-six-languages")
         self.assert_discovery_only(source)
