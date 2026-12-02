@@ -1,6 +1,6 @@
 # HERETIC-RONIN — biblioteca de datasets
 
-Actualizado: 2026-12-01. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
+Actualizado: 2026-12-02. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
 
 ## Resumen verificable
 
@@ -975,3 +975,10 @@ El artefacto de 653/654 bytes es solo el manifiesto público de bloqueo, no un c
 ### Revisión de PR #18 — catálogo de 100 bibliotecas
 
 La PR [#18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18) permanece abierta y no se ha fusionado ni ejecutado. La revisión detecta que `scope_approved=true` no acredita licencias ni derechos de los payloads/upstreams; además, el workflow propuesto elimina el storage gate cifrado y publica candidatos sin cifrar en un repositorio público. También faltan G-0, inventario de splits, deduplicación global y controles completos de privacidad/seguridad. Se dejó una [observación de bloqueo](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18#issuecomment-7313360448). No incorporar ni adquirir sus 100 entradas hasta resolver estos puntos fuente por fuente.
+
+## Reconciliación de Actions — run 195 (2026-12-02)
+
+- [Run 195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776), grupo 4/8: preflight correcto, bloqueado por almacenamiento; artifact [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026), ZIP 653 bytes, SHA-256 verificado `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`.
+- El ZIP contiene solo `OPEN-SOURCE-MANIFEST.json` (871 bytes), SHA-256 verificado `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Manifiesto: `blocked_storage_gate`, `sources=[]`, 0 filas, `training_authorized=false`.
+- No se midieron bytes remotos. Payload descargado, comprimido, expandido, staged y admitido: **0 bytes**. El job de validación fue omitido porque el evento era `schedule`.
+- Total admitido sin cambios: **260.971 documentos / 703.593.871 bytes**, equivalente a **0,140719 %** del objetivo de 500 GB. G-0 global continúa bloqueado.
