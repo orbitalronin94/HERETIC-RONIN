@@ -5273,6 +5273,120 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-11-29"
+    },
+    {
+      "id": "ILO:Research-Repository-2023-onward-first-party-CC-BY-4.0-only",
+      "url": "https://researchrepository.ilo.org/",
+      "retrieval_url": "https://researchrepository.ilo.org/esploro/",
+      "revision": "Mutable institutional repository. No immutable bulk snapshot or public bulk-export/API contract was identified in the official pages reviewed on 2026-12-02. Before acquisition, pin each item handle/DOI, item metadata version, exact PDF/HTML version, copyright-page licence, retrieval timestamp, byte length and SHA-256.",
+      "reported_rows": null,
+      "reported_size": "Not measured; the official portal currently reports 18,392 research assets. This is the repository-wide asset count, not the number of eligible CC-BY works and not an admitted size.",
+      "reported_license": "Mixed per item. ILO Rights and Permissions states that ILO publications produced/published on or after 2023-05-03 are, unless otherwise indicated, CC-BY-4.0, permitting reproduction, distribution and adaptation for any purpose with attribution. Co-publications may carry another licence; pre-2023 works do not automatically receive CC-BY. Third-party components require separate rights. The repository-level portal metric is not a blanket payload licence.",
+      "spdx_license_identifier": null,
+      "license_exact_allowlist": [
+        "CC-BY-4.0"
+      ],
+      "status": "candidate_discovery_only_pending_per_item_cc_by_snapshot_third_party_privacy_and_bulk_export_terms",
+      "domains": [
+        "labour economics",
+        "employment",
+        "labour law",
+        "social protection",
+        "occupational safety",
+        "migration",
+        "development",
+        "human rights",
+        "education",
+        "labour statistics"
+      ],
+      "language": [
+        "en",
+        "es",
+        "fr",
+        "ru",
+        "tr",
+        "zh"
+      ],
+      "language_scope_note": "These languages are observed on official ILO publication pages; they are not per-repository language counts. Detect and record language for each acquired item.",
+      "rights_caveat": "Only first-party ILO works or works demonstrably published on the ILO's behalf, dated on/after 2023-05-03, whose individual copyright page explicitly confirms CC-BY-4.0 are candidates. Exclude pre-2023 works without a separate compatible licence; co-publications or items with another CC/custom licence; third-party text, figures, tables, photographs, maps and annexes without independent clearance; restricted constituent/partner microdata; photos under CC-BY-NC-ND; audio/video under CC-BY-ND; non-ILO publications, personal/sensitive data and withdrawn/opt-out material. The repository is powered by Esploro; no official bulk export/API contract was located, so do not scrape or acquire until an authorized export route and terms are confirmed.",
+      "payload_scope": "Text-only PDFs/HTML of first-party ILO publications/knowledge products dated on/after 2023-05-03 with exact item-level CC-BY-4.0 copyright notice. This is a filtered subset of the 18,392-asset portal, not the whole repository. No audio, video, photographs, restricted microdata or third-party components.",
+      "attribution": "ILO and the individual author/creator, with title, year, item handle/DOI and CC-BY-4.0 notice. Preserve any ILO-required translation/adaptation disclaimer at the start of derived translations/adaptations.",
+      "required_checks": [
+        "Do not acquire or scrape until the ILO/Esploro portal provides an authorized public API, bulk export or explicit permission for bounded automated retrieval.",
+        "Filter to ILO-authored or demonstrably ILO-on-behalf works only; exclude third-party/non-ILO repository records.",
+        "Require publication date on/after 2023-05-03 and inspect the individual copyright page; accept only exact CC-BY-4.0.",
+        "Reject pre-2023 works without an item-level compatible licence, co-publications with another licence, missing/ambiguous notices and all NC/ND/SA/custom terms.",
+        "Exclude third-party figures, tables, maps, photos, quotations, annexes and other embedded components unless separately licensed for commercial adaptation.",
+        "Exclude photographs, audio/video, restricted constituent/partner microdata, non-ILO publications and personal/sensitive data.",
+        "Pin item handle/DOI, author, title, year, source URL, licence text/SPDX, metadata version, exact payload version, retrieval date, byte length and SHA-256.",
+        "Verify PDF/HTML integrity, text extraction, UTF-8, schema, language, quality, malware, secrets and PII; audit stratified samples by topic, language, year and format.",
+        "Deduplicate exact and approximately against all corpus sources and all validation/test/benchmark/holdout splits; require complete global G-0 before training eligibility.",
+        "Preserve ILO attribution and the official translation/adaptation disclaimer where applicable; keep acquisition_enabled=false and training_authorized=false until all gates pass."
+      ],
+      "evidence_urls": [
+        "https://researchrepository.ilo.org/",
+        "https://www.ilo.org/rights-and-permissions",
+        "https://www.ilo.org/resource/news/international-labour-organization-goes-open-access",
+        "https://www.ilo.org/library"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-02"
+    },
+    {
+      "id": "World Bank Group:Documents-and-Reports-API-default-terms-blocked",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/",
+      "retrieval_url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "revision": "Mutable Documents & Reports repository and API. World Bank Group Terms & Conditions were amended 2025-07-25; API documentation and current terms reviewed 2026-12-02. No immutable payload snapshot acquired.",
+      "reported_rows": null,
+      "reported_size": "The official disclosure page reports more than 380,000 documents from 1946 and 30,000+ disclosures per year; the top web levels are available in six Bank languages in addition to predominantly English content. This is repository scale only, not a rights-cleared or acquired payload.",
+      "reported_license": "Custom World Bank Group terms; no general SPDX licence for Documents & Reports. The current Terms & Conditions permit only non-commercial uses of remainder materials and prohibit derivative works or commercial use without prior written consent. The API terms separately state that APIs for other materials may facilitate only non-commercial uses and may not facilitate commercial uses. No D&R-wide CC-BY licence was identified; metadata/API access does not grant payload rights.",
+      "spdx_license_identifier": null,
+      "status": "blocked_noncommercial_api_and_default_terms_no_derivatives_or_commercial_use",
+      "domains": [
+        "public policy",
+        "economics",
+        "development",
+        "law",
+        "procurement",
+        "health",
+        "education",
+        "infrastructure",
+        "environment",
+        "country reports",
+        "public finance"
+      ],
+      "language": [
+        "en",
+        "es",
+        "fr",
+        "ar",
+        "pt",
+        "ru",
+        "zh"
+      ],
+      "rights_caveat": "Do not acquire, scrape or stage Documents & Reports payload through the API under the current default terms: API use for other materials is non-commercial only, and the general terms prohibit derivatives and commercial use without prior written consent. Some individual works may have distinct licences, but no repository-wide licence applies; any reconsideration requires an item-level licence plus written confirmation that it overrides the API/default terms and covers commercial adaptation and machine-learning training. Metadata-only/not-disclosed records are not payload permissions.",
+      "payload_scope": "None. Metadata may be used only for discovery within the applicable terms; no document text, PDF, extracted text or derived training data may be acquired under the current default terms.",
+      "attribution": "World Bank Group and the relevant member institution(s), individual author(s) and third-party content providers as specified by the item. Attribution does not override non-commercial or no-derivatives restrictions.",
+      "required_checks": [
+        "Do not use the Documents & Reports API for commercial training, bulk payload acquisition or derivative works under its current default terms.",
+        "Do not infer rights from public disclosure, an API record, repository scale or metadata availability.",
+        "Reconsider only an individual work with an explicit compatible item-level licence or written permission covering commercial use, adaptation and machine-learning training, plus confirmation that API/default terms do not override it.",
+        "Verify rights-holder, author, institution, publication version, item URL and every third-party component; exclude metadata-only, not-disclosed, confidential, personal/sensitive or third-party material without clearance.",
+        "Preserve exact attribution, item identifier, licence/permission, revision, retrieval timestamp and SHA-256 if a future item is explicitly cleared.",
+        "Keep acquisition_enabled=false, training_authorized=false and count_toward_admitted_bytes=false."
+      ],
+      "evidence_urls": [
+        "https://www.worldbank.org/ext/en/legal/terms-conditions",
+        "https://documents.worldbank.org/en/publication/documents-reports/api",
+        "https://www.worldbank.org/en/access-to-information/disclosure",
+        "https://documents.worldbank.org/en/publication/documents-reports/faqs"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-02"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -5326,7 +5440,8 @@
     "2026-11-08 source discovery: German Commons has separate named splits with different per-source licenses; only germanpd (CC0), btdrucksachen (CC0) and germanpoliticalspeeches (CC-BY-4.0) are queued, each with exact per-record license checks. BOE consolidated legislation API is a candidate under its 2024 reuse conditions, excluding special-term documents, third-party material and the CC BY-NC-ND Biblioteca Jurídica Digital.",
     "2026-11-08 sample audit: Aya candidate sample lacked language/language_code/annotation_type in the exported source_metadata and included a poem-like full text. Updated collector to preserve allowed metadata while excluding user_id; content rights remain unresolved, so Aya stays candidate-only.",
     "2026-11-12 acquisition run 43176267906 (group 5/8): 170,000 ephemeral candidate rows / 462,861,425 JSONL bytes in the runner; 4 source shards complete, 1 source failed. Only the 2,721-byte manifest artifact was retained; 0 durable staged bytes and 0 admitted bytes. Per-shard hashes are manifest-reported but cannot be reverified without payload files. Global G-0, near-dedup, holdout, human review, comprehensive PII/secrets/malware checks remain pending.",
-    "2026-11-29 source discovery: EuroSciVoc has three distributions explicitly marked CC-BY-4.0 and describes >1,000 taxonomy categories in EN/FR/DE/IT/PL/ES. It is registered discovery-only because its taxonomy is based on OECD FoRD and enriched from CORDIS project descriptions; OECD third-party material and CORDIS beneficiary/grant rights must be resolved separately. No immutable distribution snapshot or payload hash has been acquired."
+    "2026-11-29 source discovery: EuroSciVoc has three distributions explicitly marked CC-BY-4.0 and describes >1,000 taxonomy categories in EN/FR/DE/IT/PL/ES. It is registered discovery-only because its taxonomy is based on OECD FoRD and enriched from CORDIS project descriptions; OECD third-party material and CORDIS beneficiary/grant rights must be resolved separately. No immutable distribution snapshot or payload hash has been acquired.",
+    "2026-12-02 rights discovery: ILO Research Repository registered discovery-only for first-party text works from 2023-05-03 onward with item-level CC-BY-4.0; no public bulk-export contract identified. World Bank Documents & Reports API rejected/blocked under current non-commercial API and no-derivatives/default terms; not a new training source."
   ],
   "last_candidate_batch": "Run 195 (2026-12-02, group 4/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15567530026; ZIP 653 bytes, SHA-256 7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c; manifest 871 bytes, SHA-256 3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec.",
   "next_candidate_batch": "Do not download any candidate payload until durable private storage or HERETIC_STAGING_PASSPHRASE (at least 32 characters) is configured. Global G-0 remains blocked until every source and protected split is inventoried and audited. Global Voices is a layered CC BY 3.0 article / CC BY 4.0 alignment candidate requiring item-level attribution, third-party and privacy review. ParlaMint.ana 5.0 is a CLARIN.SI CC BY 4.0 candidate requiring national-parliament source-rights and privacy review. Neither is acquisition-enabled or training-authorized.",
@@ -7447,7 +7562,7 @@
     ],
     "last_checked_at": "2026-12-02"
   },
-  "source_count": 117,
+  "source_count": 119,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
