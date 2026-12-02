@@ -1030,3 +1030,14 @@ Fuente fijada: [RONIN-IA commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`](http
 | Benchmark interno `domains_v1.jsonl` | — | — | 23 filas | Benchmark protegido |
 
 El manifiesto de 64 bibliotecas declara 32 dominios × 64 bibliotecas, 0 strict Level-A documentos/bytes, 0 bibliotecas completas o training-eligible y 5 bibliotecas con 7.711 documentos / 567.271.468 bytes source-scoped. **No sumar estos bytes como Level-A ni inferir G-0.** El inventario sigue siendo parcial y no autoriza nuevas admisiones.
+
+## Candidato multilingüe — ParlEE V4, Harvard Dataverse (2026-12-02)
+
+- **Versión:** Dataverse V1, DOI [10.7910/DVN/TLKVWY](https://doi.org/10.7910/DVN/TLKVWY), publicada 2024-02-12.
+- **Licencia declarada en Dataverse:** CC0 1.0. La autorización del registro no sustituye la comprobación de derechos de las transcripciones upstream de cada parlamento.
+- **Cobertura:** Bulgaria, Dinamarca, Estonia, Grecia, Letonia, Lituania, Malta y Polonia; 2009–2019; aproximadamente 18 millones de segmentos de discurso a nivel de frase.
+- **Idiomas:** bg, da, et, el, lv, lt, mt, pl.
+- **Tamaño publicado:** ZIP 5,3 GB y tamaños por CSV; no medidos ni admitidos.
+- **Estado:** discovery-only, sin descarga ni hashes SHA-256 de payload.
+- **Bloqueos:** derechos por jurisdicción, privacidad de nombres/partidos, integridad CSV/UTF-8, calidad y muestreo estratificado, solapamiento con ParlaMint/ParlLawSpeech/otras versiones ParlEE, deduplicación global y G-0.
+- **Regla:** `acquisition_enabled=false` y `training_authorized=false` hasta completar todos los gates.
