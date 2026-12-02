@@ -730,5 +730,22 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIn("global g-0", checks)
         self.assertGreaterEqual(len(source["evidence_urls"]), 5)
 
+
+    def test_parllawspeech_gesis_v1_is_candidate_only_and_requires_per_legislature_rights(self):
+        source = self.source("GESIS:ParlLawSpeech-v1.0.0-CC-BY-4.0")
+        self.assert_discovery_only(source)
+        self.assertEqual(source["spdx_license_identifier"], "CC-BY-4.0")
+        self.assertEqual(source["license_exact_allowlist"], ["CC-BY-4.0"])
+        self.assertIn("10.7802/2824", source["revision"])
+        self.assertIn("1.0.0", source["revision"])
+        self.assertIn("eight legislatures", source["rights_caveat"])
+        self.assertIn("upstream", source["rights_caveat"])
+        self.assertIs(source["acquisition_enabled"], False)
+        self.assertEqual(source["source_coverage"]["publisher_reported_counts"]["bills"], 43582)
+        self.assertEqual(source["source_coverage"]["publisher_reported_counts"]["laws"], 28124)
+        self.assertIn("ParlaMint", " ".join(source["required_checks"]))
+        self.assertIn("global G-0", " ".join(source["required_checks"]))
+        self.assertGreaterEqual(len(source["evidence_urls"]), 5)
+
 if __name__ == "__main__":
     unittest.main()

@@ -859,3 +859,10 @@ Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a
 - ILO Research Repository: candidato discovery-only para textos ILO de primera parte publicados desde 2023-05-03 y con licencia individual CC BY 4.0. Repositorio: 18.392 activos informados, sin recuento elegible. Terceros, coediciones con otra licencia, obras pre-2023 sin licencia propia, microdatos restringidos, fotos y audio/vídeo quedan excluidos. No se localizó API/contrato público de bulk export; no adquirir.
 - World Bank Documents & Reports API: bloqueado por términos no comerciales y prohibición de derivados/uso comercial sin permiso escrito. No confundir con OKR o Data Catalog, que tienen condiciones específicas.
 - 0 descargas, 0 staged, 0 admitidos; G-0 no cambia.
+
+
+## Nuevo candidato parlamentario — ParlLawSpeech GESIS v1.0.0 (2026-12-02)
+
+ParlLawSpeech enlaza discursos plenarios, proyectos legislativos y leyes aprobadas de ocho legislaturas europeas. GESIS publica el dataset versionado 1.0.0 bajo CC BY 4.0 (DOI 10.7802/2824); el proyecto informa ~3,09 M discursos, 43.582 bills y 28.124 leyes, con tamaño estimado de ~4 GB. Son cifras del publicador, no bytes adquiridos.
+
+**Discovery-only; 0 descargas y 0 bytes admitidos.** La licencia del registro GESIS no sustituye la revisión de derechos de las fuentes parlamentarias originales por jurisdicción y tipo documental. Revisar además speaker metadata/PII, terceros, archivos RDS, hashes por ZIP y miembro, UTF-8, calidad, solapamiento con ParlaMint y contaminación de todos los splits protegidos. No asignar train por defecto: el registro GESIS no aporta un split global universal. `acquisition_enabled=false`, `training_authorized=false` hasta completar cada gate y G-0.

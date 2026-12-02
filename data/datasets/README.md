@@ -1002,3 +1002,13 @@ ScienceVerse y Papers conservan gates de contaminación benchmark/holdout pendie
 **ILO Research Repository — candidato, 0 descargas.** El portal informa 18.392 activos, pero solo se consideraría el subconjunto de obras ILO de primera parte, publicadas desde el 03-05-2023 y con copyright page individual CC BY 4.0. Se excluyen obras anteriores sin licencia propia, coediciones con otros términos, componentes de terceros, microdatos restringidos, fotos y audio/vídeo. No se localizó un contrato/API público de bulk export; adquisición y entrenamiento siguen desactivados.
 
 **World Bank Documents & Reports API — bloqueado.** Los términos generales permiten solo uso no comercial para el resto de materiales y prohíben derivados/uso comercial sin permiso previo; los términos de API también impiden facilitar usos comerciales para otros materiales. No se ha adquirido ni contado ningún documento. Esta fuente es distinta de World Bank OKR y Data Catalog.
+
+
+## Candidato multidominio y multilingüe — ParlLawSpeech (2026-12-02)
+
+- **Fuente:** [GESIS ParlLawSpeech v1.0.0](https://doi.org/10.7802/2824), versión de dataset 1.0.0.
+- **Licencia del registro GESIS:** CC BY 4.0. No se infiere que esa etiqueta sustituya la comprobación de los derechos upstream de cada parlamento, tipo documental o elemento de terceros.
+- **Cobertura declarada:** ocho legislaturas (Austria, Croacia, Chequia, Dinamarca, Alemania, Hungría, España y Parlamento Europeo); discursos, proyectos de ley y leyes aprobadas. El proyecto informa ~3,09 M discursos, 43.582 proyectos y 28.124 leyes; tamaño aproximado publicado ~4 GB, no medido.
+- **Estado:** candidato discovery-only. Sin payload descargado, sin hashes de archivos, sin split train autorizado y sin bytes admitidos.
+- **Bloqueos:** derechos por jurisdicción/documento, datos personales de oradores, terceros, solapamiento con ParlaMint y otros corpus parlamentarios, validación RDS/UTF-8/calidad, deduplicación y G-0 global incompleto.
+- **Regla:** mantener `acquisition_enabled=false` y `training_authorized=false` hasta fijar cada ZIP/RDS con SHA-256, resolver los derechos upstream, auditar muestras estratificadas y superar todos los controles globales.
