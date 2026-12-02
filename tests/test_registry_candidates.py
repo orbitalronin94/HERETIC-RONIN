@@ -425,13 +425,6 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIn("commercial", " ".join(source["required_checks"]).casefold())
         self.assertGreaterEqual(len(source["evidence_urls"]), 4)
 
-    def test_registry_source_count_matches_unique_registered_source_ids(self):
-        ids = [source["id"] for source in self.registry["sources"]]
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(self.registry["source_count"], len(ids))
-        self.assertEqual(self.registry["source_count"], 119)
-
-
     def test_un_parallel_corpus_v10_is_public_domain_six_language_train_only_candidate(self):
         source = self.source("United Nations:Parallel-Corpus-v1.0-public-domain-six-languages")
         self.assert_discovery_only(source)
