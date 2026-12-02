@@ -7423,29 +7423,35 @@
     "group_rotation_fix": "Scheduled group index uses ((day_of_year - 1) * 4 + tranche_slot) modulo group_count so four daily slots cover all eight groups exactly once in each 48-hour cycle.",
     "latest_blocked_runs": [
       {
-        "run_id": 46239874913,
-        "run_number": 186,
-        "source_group": 1,
-        "artifact_id": 15301681347,
-        "artifact_sha256": "8b2ba75b67c220e9633227dad895bbb0f5e38560c0b5ba3ce88400bf1495df38",
-        "manifest_sha256": "5a29c6d9b12146e5ba7b8e76a7a849275303a6c7e21b61ab0907fca8eb78c437"
+        "run_id": 46801996776,
+        "run_number": 195,
+        "source_group": 4,
+        "artifact_id": 15567530026,
+        "artifact_sha256": "7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c",
+        "manifest_sha256": "3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec",
+        "artifact_zip_bytes": 653,
+        "artifact_manifest_bytes": 871,
+        "storage_gate_status": "blocked"
       },
       {
-        "run_id": 46186586807,
-        "run_number": 185,
-        "source_group": 7,
-        "artifact_id": 15279663166,
-        "artifact_sha256": "adcaf86962ead6e706741741b3f92e01419ba95ab4f30a26807fa8ab3af2e185",
-        "manifest_sha256": "3b605cda44c2b6711ea9f30d9926a2a2af9d8194edda80f6b102e51a04e16992"
+        "run_id": 46564934821,
+        "run_number": 191,
+        "source_group": 0,
+        "artifact_id": 15447357835,
+        "artifact_sha256": "0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4",
+        "manifest_sha256": null,
+        "artifact_zip_bytes": 654,
+        "artifact_manifest_bytes": null,
+        "storage_gate_status": "blocked"
       }
     ],
-    "last_checked_at": "2026-11-29"
+    "last_checked_at": "2026-12-02"
   },
   "source_count": 117,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "source_scoped_audit_run_id": 42362365447,
     "source_scoped_audit_artifact_id": 13570263309,
     "source_scoped_audit_script": "scripts/audit_heretic_training_corpus.py",
@@ -7453,6 +7459,6 @@
     "missing_scope": "There is no complete immutable manifest enumerating every current corpus source and every train/validation/test/benchmark/holdout split. The 120 synthetic diagnostic questions are not the protected evaluation inventory.",
     "reason": "The audit script explicitly states that it audits source-scoped RONIN-IA train artifacts and explicitly supplied candidates; its authorization_scope excludes validation/test/holdout and all other unreviewed candidates. This is not a complete global G-0.",
     "policy": "Do not mark any new source training_eligible or admitted until a complete hashed inventory of all current corpus splits and protected evaluation sets has been audited for exact/approximate duplicates and contamination.",
-    "latest_review_note": "Rechecked main at ce6f268a43cb8e920018fa841b8e08f920a44894 on 2026-12-01: 21 workflows, acquisition/curation scripts, registry, datasets README/directory, Drosophila queue and recent scheduled runs 189/190/191. All three scheduled runs completed only the preflight; the public storage gate blocked before contacting payload sources because HERETIC_STAGING_PASSPHRASE was empty. No new payload, staging, deduplication or admission occurred. The immutable repository-wide inventory of every train/validation/test/benchmark/holdout split is still incomplete, so global G-0 remains blocked and no new source is training-authorized."
+    "latest_review_note": "Rechecked HERETIC-RONIN main at ce6f268a43cb8e920018fa841b8e08f920a44894 on 2026-12-02: 21 workflows, acquisition/curation scripts, registry, datasets README/directory, Drosophila queue and scheduled run 195. Run 195 completed only the preflight; public storage gate blocked before contacting payload sources. Independently inspected RONIN-IA main at 139d49ac9e576bfe410e7e7a1755db7c558a26fd, including libraries/manifest-64.json (32 domains × 64 libraries; 0 strict Level-A documents/bytes and 0 libraries training-eligible; global_g0=FAIL), source manifests and evaluation docs. Known protected splits include CoVoST2 validation 34,051/test 33,678; literature-es validation 18/test 18; mathlib4 validation 91/test 108; MMLU-Pro validation 70/test 12,032 at revision b189ec765aa7ed75c8acfea42df31fdae71f97be; and the internal 23-row domains_v1.jsonl benchmark. ScienceVerse and Papers manifests still report benchmark/holdout contamination pending. This is a partial inventory, not a complete immutable cross-repository split manifest; G-0 remains blocked and no new source is training-authorized."
   }
 }
