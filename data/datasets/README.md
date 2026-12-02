@@ -1012,3 +1012,21 @@ ScienceVerse y Papers conservan gates de contaminación benchmark/holdout pendie
 - **Estado:** candidato discovery-only. Sin payload descargado, sin hashes de archivos, sin split train autorizado y sin bytes admitidos.
 - **Bloqueos:** derechos por jurisdicción/documento, datos personales de oradores, terceros, solapamiento con ParlaMint y otros corpus parlamentarios, validación RDS/UTF-8/calidad, deduplicación y G-0 global incompleto.
 - **Regla:** mantener `acquisition_enabled=false` y `training_authorized=false` hasta fijar cada ZIP/RDS con SHA-256, resolver los derechos upstream, auditar muestras estratificadas y superar todos los controles globales.
+
+## Inventario parcial ampliado de splits protegidos — 2026-12-02
+
+Fuente fijada: [RONIN-IA commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`](https://github.com/orbitalronin94/RONIN-IA/commit/139d49ac9e576bfe410e7e7a1755db7c558a26fd), `data/datasets/libraries/manifest-64.json` blob `6ebf3ade0f4d791cd735a82bfbba7011c9f31da2`.
+
+| Corpus / evaluación | Train conocido | Validation | Test / holdout | Estado global |
+|---|---:|---:|---:|---|
+| CoVoST2 | 270.244 segmentos | 34.051 | 33.678 | G-0 FAIL |
+| Literatura española | 608 | 18 | 18 | Legacy scoped; strict Level-A pendiente |
+| Mathlib4 | 8.498 | 91 | 108 | Scoped; G-0 FAIL |
+| NASA file-reviewed v1+v2 | 6 | 0 | 0 | Near-duplicate/benchmark pendientes |
+| NASA public-use | 813 scoped; 11 held de 824 | No asignado | No asignado | Training-ineligible |
+| ScienceVerse | 7.103; 262 held | No inventario global completo | No inventario global completo | Near-duplicate, benchmark/holdout y General/HKD pendientes |
+| Papers propios | 9; 750.857 bytes | No declarado | No declarado | Solo entrenamiento interno; gates globales pendientes |
+| MMLU-Pro | — | 70 | 12.032 | Evaluación protegida |
+| Benchmark interno `domains_v1.jsonl` | — | — | 23 filas | Benchmark protegido |
+
+El manifiesto de 64 bibliotecas declara 32 dominios × 64 bibliotecas, 0 strict Level-A documentos/bytes, 0 bibliotecas completas o training-eligible y 5 bibliotecas con 7.711 documentos / 567.271.468 bytes source-scoped. **No sumar estos bytes como Level-A ni inferir G-0.** El inventario sigue siendo parcial y no autoriza nuevas admisiones.
