@@ -7718,13 +7718,12 @@
           "train_documents": 6,
           "validation_documents": 0,
           "test_documents": 0,
-          "train_text_bytes": 0,
+          "train_text_bytes": 701870,
           "source_reviewed_documents": 10,
           "individual_content_review": "6 pass / 4 held",
           "global_near_duplicate": "PENDING",
           "benchmark_holdout": "PENDING",
-          "global_g0": "FAIL",
-          "train_text_utf8_bytes": 701871
+          "global_g0": "FAIL"
         },
         {
           "dataset_id": "nasa-ntrs-public-use-v1",
