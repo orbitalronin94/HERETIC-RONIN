@@ -866,3 +866,11 @@ Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a
 ParlLawSpeech enlaza discursos plenarios, proyectos legislativos y leyes aprobadas de ocho legislaturas europeas. GESIS publica el dataset versionado 1.0.0 bajo CC BY 4.0 (DOI 10.7802/2824); el proyecto informa ~3,09 M discursos, 43.582 bills y 28.124 leyes, con tamaño estimado de ~4 GB. Son cifras del publicador, no bytes adquiridos.
 
 **Discovery-only; 0 descargas y 0 bytes admitidos.** La licencia del registro GESIS no sustituye la revisión de derechos de las fuentes parlamentarias originales por jurisdicción y tipo documental. Revisar además speaker metadata/PII, terceros, archivos RDS, hashes por ZIP y miembro, UTF-8, calidad, solapamiento con ParlaMint y contaminación de todos los splits protegidos. No asignar train por defecto: el registro GESIS no aporta un split global universal. `acquisition_enabled=false`, `training_authorized=false` hasta completar cada gate y G-0.
+
+## Revisión ampliada de splits protegidos — 2026-12-02
+
+Se inspeccionó RONIN-IA en el commit fijado `139d49ac9e576bfe410e7e7a1755db7c558a26fd` y el `manifest-64.json` (blob `6ebf3ade0f4d791cd735a82bfbba7011c9f31da2`). El manifiesto declara 32 dominios × 64 bibliotecas; 0 strict Level-A documentos/bytes; 0 bibliotecas completas o training-eligible; 5 bibliotecas con 7.711 documentos / 567.271.468 bytes source-scoped. No equivale a admisión global.
+
+Splits conocidos: CoVoST2 270.244/34.051/33.678 (train/validation/test); literatura española 608/18/18; Mathlib4 8.498/91/108; NASA file-reviewed 6 train (2 v1 + 4 v2); NASA public-use 824 source records, 813 scoped y 11 held, todo training-ineligible; ScienceVerse 7.403 source, 7.365 scoped, 7.103 train y 262 held, 426.975.945 bytes train, con near-duplicate/benchmark/holdout pendientes; Papers 9 documentos, 750.857 bytes, solo entrenamiento interno; MMLU-Pro 70 validation y 12.032 test; benchmark `domains_v1.jsonl` 23 filas.
+
+**G-0 sigue bloqueado.** Faltan otros repositorios, ramas, fuentes, manifiestos de holdout y hashes globales. No usar ninguna partición protegida en train ni admitir candidatos nuevos.

@@ -747,5 +747,30 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIn("global G-0", " ".join(source["required_checks"]))
         self.assertGreaterEqual(len(source["evidence_urls"]), 5)
 
+
+    def test_expanded_ronin_ia_split_inventory_keeps_global_g0_blocked(self):
+        g0 = self.registry["global_g0_status"]
+        self.assertEqual(g0["status"], "blocked_incomplete_split_inventory")
+        self.assertIs(g0["protected_split_inventory_complete"], False)
+        inventory = g0["partial_protected_split_inventory"]
+        self.assertEqual(inventory["source_commit"], "139d49ac9e576bfe410e7e7a1755db7c558a26fd")
+        counts = inventory["manifest_inventory_counts"]
+        self.assertEqual(counts["domains"], 32)
+        self.assertEqual(counts["libraries"], 64)
+        self.assertEqual(counts["strict_level_a_admitted_documents"], 0)
+        self.assertEqual(counts["strict_level_a_admitted_text_bytes"], 0)
+        self.assertEqual(counts["source_scoped_train_documents"], 7711)
+        self.assertEqual(counts["source_scoped_train_text_bytes"], 567271468)
+        splits = {item["dataset_id"]: item for item in inventory["known_protected_splits"]}
+        self.assertEqual(splits["covost2-cc0-translation-only"]["validation_segments"], 34051)
+        self.assertEqual(splits["covost2-cc0-translation-only"]["test_segments"], 33678)
+        self.assertEqual(splits["mathlib4-lean-proof-corpus-v1"]["validation_documents"], 91)
+        self.assertEqual(splits["mathlib4-lean-proof-corpus-v1"]["test_documents"], 108)
+        self.assertIs(splits["nasa-ntrs-public-use-v1"]["training_eligible"], False)
+        self.assertEqual(splits["ronin-scienceverse-ccby-v1"]["held_train_documents"], 262)
+        self.assertEqual(splits["ronin-authored-papers-v1"]["train_documents"], 9)
+        self.assertIn("MMLU-Pro", splits)
+        self.assertIn("internal-domains-benchmark", splits)
+
 if __name__ == "__main__":
     unittest.main()
