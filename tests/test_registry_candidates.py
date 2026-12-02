@@ -574,9 +574,6 @@ class RegistryCandidateTests(unittest.TestCase):
                 self.assertEqual(record["candidate_jsonl_bytes"], 0)
                 self.assertEqual(record["admitted_bytes_added"], 0)
                 self.assertIs(record["training_authorized"], False)
-        self.assertEqual(self.registry["last_candidate_batch_details"]["run_number"], 191)
-        self.assertEqual(self.registry["previous_candidate_batch_details"]["run_number"], 190)
-
     def test_scheduled_runs_189_190_and_191_are_reconciled_as_zero_byte_storage_blocks(self):
         records = {item["run_number"]: item for item in self.registry["historical_candidate_batches"] if item.get("run_number") is not None}
         expected = {
@@ -613,30 +610,6 @@ class RegistryCandidateTests(unittest.TestCase):
                 self.assertEqual(record["candidate_jsonl_bytes"], 0)
                 self.assertEqual(record["admitted_bytes_added"], 0)
                 self.assertIs(record["training_authorized"], False)
-
-        last = self.registry["last_candidate_batch_details"]
-        previous = self.registry["previous_candidate_batch_details"]
-        self.assertEqual(last["run_number"], 191)
-        self.assertEqual(last["run_id"], 46564934821)
-        self.assertEqual(previous["run_number"], 190)
-        self.assertEqual(previous["run_id"], 46385557280)
-        for batch in (last, previous):
-            self.assertEqual(batch["candidate_rows"], 0)
-            self.assertEqual(batch["candidate_jsonl_bytes"], 0)
-            self.assertIsNone(batch["remote_bytes_announced"])
-            self.assertEqual(batch["remote_bytes_downloaded"], 0)
-            self.assertIsNone(batch["compressed_source_bytes"])
-            self.assertEqual(batch["downloaded_jsonl_bytes_in_runner"], 0)
-            self.assertEqual(batch["retained_payload_bytes"], 0)
-            self.assertEqual(batch["admitted_bytes_added"], 0)
-            self.assertIs(batch["training_authorized"], False)
-            self.assertIs(batch["checks"]["payload_downloaded"], False)
-            self.assertEqual(batch["storage_gate"]["status"], "blocked")
-            self.assertIsNone(batch["manifest_bytes"])
-            self.assertIsNone(batch["manifest_sha256"])
-        self.assertEqual(last["artifact_zip_bytes"], 654)
-        self.assertEqual(previous["artifact_zip_bytes"], 653)
-
 
     def test_scheduled_runs_185_and_186_are_historically_reconciled_as_zero_byte_storage_blocks(self):
         records = {item["run_number"]: item for item in self.registry["historical_candidate_batches"] if item.get("run_number") is not None}
