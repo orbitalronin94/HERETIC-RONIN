@@ -853,3 +853,9 @@ El manifiesto declara `blocked_storage_gate`, `sources=[]`, cero filas y `traini
 ## Auditoría parcial G-0 — RONIN-IA main (2026-12-02)
 
 Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`. `manifest-64.json` declara 32 dominios × 64 bibliotecas, 0 documentos/bytes Level-A estrictos, 0 bibliotecas training-eligible y G-0 FAIL. Splits protegidos identificados: CoVoST2 validation 34.051/test 33.678; literatura-es 18/18; Mathlib4 91/108; MMLU-Pro validation 70/test 12.032 en revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be`; benchmark interno 23 filas. ScienceVerse y Papers siguen con contaminación benchmark/holdout PENDING. La cobertura no es completa y no autoriza admisiones; G-0 sigue bloqueado.
+
+## Curación de fuentes — ILO y World Bank D&R (2026-12-02)
+
+- ILO Research Repository: candidato discovery-only para textos ILO de primera parte publicados desde 2023-05-03 y con licencia individual CC BY 4.0. Repositorio: 18.392 activos informados, sin recuento elegible. Terceros, coediciones con otra licencia, obras pre-2023 sin licencia propia, microdatos restringidos, fotos y audio/vídeo quedan excluidos. No se localizó API/contrato público de bulk export; no adquirir.
+- World Bank Documents & Reports API: bloqueado por términos no comerciales y prohibición de derivados/uso comercial sin permiso escrito. No confundir con OKR o Data Catalog, que tienen condiciones específicas.
+- 0 descargas, 0 staged, 0 admitidos; G-0 no cambia.

@@ -996,3 +996,9 @@ Fuente de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a26f
 | Benchmark interno | — | 23 filas | `benchmarks/domains_v1.jsonl` |
 
 ScienceVerse y Papers conservan gates de contaminación benchmark/holdout pendientes. Este inventario es parcial: no demuestra la cobertura de todos los repositorios, fuentes, splits ni hashes de holdout. G-0 permanece bloqueado; ninguna de estas particiones se incorpora a train.
+
+## Revisión de derechos ILO y World Bank D&R — 2026-12-02
+
+**ILO Research Repository — candidato, 0 descargas.** El portal informa 18.392 activos, pero solo se consideraría el subconjunto de obras ILO de primera parte, publicadas desde el 03-05-2023 y con copyright page individual CC BY 4.0. Se excluyen obras anteriores sin licencia propia, coediciones con otros términos, componentes de terceros, microdatos restringidos, fotos y audio/vídeo. No se localizó un contrato/API público de bulk export; adquisición y entrenamiento siguen desactivados.
+
+**World Bank Documents & Reports API — bloqueado.** Los términos generales permiten solo uso no comercial para el resto de materiales y prohíben derivados/uso comercial sin permiso previo; los términos de API también impiden facilitar usos comerciales para otros materiales. No se ha adquirido ni contado ningún documento. Esta fuente es distinta de World Bank OKR y Data Catalog.
