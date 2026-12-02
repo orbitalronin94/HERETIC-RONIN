@@ -615,3 +615,9 @@ Splits protegidos ya identificados en los manifiestos fijados: CoVoST2 validatio
 [ParlLawSpeech](https://parllawspeech.org/) links parliamentary speeches, draft bills and adopted laws across eight legislatures: Austria, Croatia, Czechia, Denmark, Germany, Hungary, Spain and the European Parliament. The project reports approximately 3.09 million speeches, 43,582 bills and 28,124 laws; the GESIS release is version 1.0.0, DOI [10.7802/2824](https://doi.org/10.7802/2824), and its dataset record identifies CC BY 4.0. The project estimates roughly 4 GB for the release, not a measured or admitted size.
 
 This is **discovery-only**. The GESIS dataset-level licence does not replace independent upstream rights review for every legislature and document type. Speaker metadata/personal data, embedded third-party works, source-specific restrictions, ParlaMint overlap, immutable archive hashes, quality and protected-split contamination remain pending. No payload was downloaded; `acquisition_enabled=false`, `training_authorized=false` and admitted bytes remain zero.
+
+## New multilingual source discovery — ParlEE V4 (2026-12-02; candidate only)
+
+[ParlEE plenary speeches V4](https://doi.org/10.7910/DVN/TLKVWY), Harvard Dataverse V1, declares CC0 1.0. It reports approximately 18 million sentence-level parliamentary speech records from Bulgaria, Denmark, Estonia, Greece, Latvia, Lithuania, Malta and Poland (2009–2019). Dataverse lists a 5.3 GB ZIP; this is a publisher-reported size, not a measured download or admission.
+
+The candidate is **discovery-only**. Upstream transcript rights must be resolved separately for each parliament; speaker/party metadata requires privacy review; ParlaMint/ParlLawSpeech/earlier ParlEE overlap, exact file hashes, CSV integrity, language/quality sampling and global G-0 remain pending. No payload was downloaded: `acquisition_enabled=false`, `training_authorized=false`, admitted bytes 0.
