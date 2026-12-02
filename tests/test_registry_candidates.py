@@ -398,6 +398,40 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertIsNone(storage["latest_blocked_runs"][1]["manifest_sha256"])
 
 
+    def test_ilo_research_repository_is_first_party_cc_by_2023_onward_candidate_only(self):
+        source = self.source("ILO:Research-Repository-2023-onward-first-party-CC-BY-4.0-only")
+        self.assert_discovery_only(source)
+        self.assertIsNone(source["spdx_license_identifier"])
+        self.assertEqual(source["license_exact_allowlist"], ["CC-BY-4.0"])
+        self.assertIn("2023-05-03", source["reported_license"])
+        self.assertIn("CC-BY-4.0", source["reported_license"])
+        self.assertIn("third-party", source["rights_caveat"])
+        self.assertIn("pre-2023", source["rights_caveat"])
+        checks = " ".join(source["required_checks"]).casefold()
+        self.assertIn("bulk export", checks)
+        self.assertIn("global g-0", checks)
+        self.assertGreaterEqual(len(source["evidence_urls"]), 4)
+
+    def test_world_bank_documents_and_reports_api_is_blocked_by_noncommercial_and_no_derivatives_terms(self):
+        source = self.source("World Bank Group:Documents-and-Reports-API-default-terms-blocked")
+        self.assertEqual(source["status"], "blocked_noncommercial_api_and_default_terms_no_derivatives_or_commercial_use")
+        self.assertIs(source["training_authorized"], False)
+        self.assertIs(source["acquisition_enabled"], False)
+        self.assertIs(source["count_toward_admitted_bytes"], False)
+        self.assertIsNone(source["spdx_license_identifier"])
+        self.assertIn("non-commercial", source["reported_license"])
+        self.assertIn("derivative", source["reported_license"])
+        self.assertIn("prior written consent", source["reported_license"])
+        self.assertIn("commercial", " ".join(source["required_checks"]).casefold())
+        self.assertGreaterEqual(len(source["evidence_urls"]), 4)
+
+    def test_registry_source_count_matches_unique_registered_source_ids(self):
+        ids = [source["id"] for source in self.registry["sources"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(self.registry["source_count"], len(ids))
+        self.assertEqual(self.registry["source_count"], 119)
+
+
     def test_un_parallel_corpus_v10_is_public_domain_six_language_train_only_candidate(self):
         source = self.source("United Nations:Parallel-Corpus-v1.0-public-domain-six-languages")
         self.assert_discovery_only(source)
