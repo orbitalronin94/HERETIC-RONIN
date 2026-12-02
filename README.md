@@ -588,3 +588,11 @@ Artifacts públicos de manifiesto: [15328928272](https://github.com/orbitalronin
 Bytes remotos: no medidos; payload descargado/comprimido/expandido: 0; staging durable: 0; nuevas admisiones: 0 documentos / 0 bytes. El inventario sigue en **260.971 documentos / 703.593.871 bytes**, equivalente a **0,140719 %** del objetivo de 500 GB. G-0 global continúa bloqueado por falta de un manifiesto inmutable completo de todos los splits protegidos.
 
 La [PR #18](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18), que propone 100 bibliotecas adicionales, no se ha fusionado ni ejecutado: su aprobación genérica de alcance interno no sustituye los derechos reales de cada payload/upstream y su workflow elimina el almacenamiento cifrado, exponiendo candidatos en artifacts públicos. Se ha dejado una observación de bloqueo en [el hilo de la PR](https://github.com/orbitalronin94/HERETIC-RONIN/pull/18#issuecomment-7313360448).
+
+## Reconciliación de adquisición — run 195 (2026-12-02)
+
+La ejecución programada [195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776), grupo 4/8, terminó con `success` porque el preflight registró correctamente el bloqueo de almacenamiento. El job `validate` quedó omitido; no se ejecutó adquisición.
+
+El artifact público [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026) contiene únicamente `OPEN-SOURCE-MANIFEST.json`: ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`; manifiesto JSON 871 bytes, SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon independientemente tras descargar el artifact y se verificó que el ZIP solo contiene ese JSON.
+
+El manifiesto declara `blocked_storage_gate`, `sources=[]`, 0 filas y `training_authorized=false`. Bytes remotos: no medidos; payload descargado/comprimido/expandido/staged/admitido: **0**. El total admitido permanece en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global sigue bloqueado por el inventario incompleto de todos los splits protegidos.
