@@ -874,3 +874,9 @@ Se inspeccionó RONIN-IA en el commit fijado `139d49ac9e576bfe410e7e7a1755db7c55
 Splits conocidos: CoVoST2 270.244/34.051/33.678 (train/validation/test); literatura española 608/18/18; Mathlib4 8.498/91/108; NASA file-reviewed 6 train (2 v1 + 4 v2); NASA public-use 824 source records, 813 scoped y 11 held, todo training-ineligible; ScienceVerse 7.403 source, 7.365 scoped, 7.103 train y 262 held, 426.975.945 bytes train, con near-duplicate/benchmark/holdout pendientes; Papers 9 documentos, 750.857 bytes, solo entrenamiento interno; MMLU-Pro 70 validation y 12.032 test; benchmark `domains_v1.jsonl` 23 filas.
 
 **G-0 sigue bloqueado.** Faltan otros repositorios, ramas, fuentes, manifiestos de holdout y hashes globales. No usar ninguna partición protegida en train ni admitir candidatos nuevos.
+
+## Candidato ParlEE V4 — Harvard Dataverse V1 (2026-12-02)
+
+ParlEE V4 (DOI 10.7910/DVN/TLKVWY, V1) declara CC0 1.0 en Harvard Dataverse. Cubre ocho cámaras legislativas (Bulgaria, Dinamarca, Estonia, Grecia, Letonia, Lituania, Malta y Polonia), 2009–2019, con aproximadamente 18 millones de segmentos de discurso a nivel de frase. Dataverse lista un ZIP de 5,3 GB; no se ha descargado ni medido.
+
+**Discovery-only; 0 descargas y 0 bytes admitidos.** Resolver derechos upstream por parlamento, PII de speaker/party, hash SHA-256 por CSV, encoding/schema/calidad, muestras estratificadas y deduplicación frente a ParlaMint, ParlLawSpeech y versiones anteriores. No asumir que todas las filas son train; G-0 global incompleto. `acquisition_enabled=false`, `training_authorized=false`.
