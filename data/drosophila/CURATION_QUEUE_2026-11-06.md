@@ -849,3 +849,7 @@ La [run 195](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/468019
 Artifact [15567530026](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026): ZIP 653 bytes, SHA-256 `7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c`. El ZIP contiene únicamente `OPEN-SOURCE-MANIFEST.json` (871 bytes), SHA-256 `3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec`. Ambos hashes se recalcularon de forma independiente.
 
 El manifiesto declara `blocked_storage_gate`, `sources=[]`, cero filas y `training_authorized=false`. No se midieron bytes remotos; descargados/comprimidos/expandidos/staged/admitidos: 0 bytes. G-0 global sigue bloqueado; no se ha entrenado ni modificado el modelo.
+
+## Auditoría parcial G-0 — RONIN-IA main (2026-12-02)
+
+Revisión de solo lectura fijada al commit `139d49ac9e576bfe410e7e7a1755db7c558a26fd`. `manifest-64.json` declara 32 dominios × 64 bibliotecas, 0 documentos/bytes Level-A estrictos, 0 bibliotecas training-eligible y G-0 FAIL. Splits protegidos identificados: CoVoST2 validation 34.051/test 33.678; literatura-es 18/18; Mathlib4 91/108; MMLU-Pro validation 70/test 12.032 en revisión `b189ec765aa7ed75c8acfea42df31fdae71f97be`; benchmark interno 23 filas. ScienceVerse y Papers siguen con contaminación benchmark/holdout PENDING. La cobertura no es completa y no autoriza admisiones; G-0 sigue bloqueado.
