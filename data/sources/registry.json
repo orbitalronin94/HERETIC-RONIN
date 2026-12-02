@@ -5472,6 +5472,121 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-12-02"
+    },
+    {
+      "id": "HarvardDataverse:ParlEE-V4-10.7910-DVN-TLKVWY-CC0-1.0",
+      "url": "https://doi.org/10.7910/DVN/TLKVWY",
+      "retrieval_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/TLKVWY",
+      "upstream_dataset_id": "Harvard Dataverse DOI 10.7910/DVN/TLKVWY",
+      "revision": "Harvard Dataverse dataset V1 (record version 1.0), publication date 2024-02-12, DOI 10.7910/DVN/TLKVWY. No payload acquired; pin the exact V1 file inventory and calculate SHA-256 for each downloaded file before staging.",
+      "reported_rows": null,
+      "reported_size": "Not measured; Harvard Dataverse lists a 5.3 GB ZIP and per-file sizes. These are publisher-reported sizes only and are not downloaded, staged or admitted bytes.",
+      "reported_license": "Harvard Dataverse V1 identifies CC0 1.0 Universal Public Domain Dedication for this dataset. Record the payload declaration as CC0-1.0, but separately resolve the rights of each upstream parliament, embedded third-party material and personal-data fields before any acquisition or training.",
+      "spdx_license_identifier": "CC0-1.0",
+      "license_exact_allowlist": [
+        "CC0-1.0"
+      ],
+      "status": "candidate_discovery_only_pending_per_legislature_source_rights_privacy_snapshot_quality_and_global_g0",
+      "domains": [
+        "parliamentary debate",
+        "political communication",
+        "public policy",
+        "comparative politics",
+        "legislative studies",
+        "linguistics",
+        "social sciences"
+      ],
+      "language": [
+        "bg",
+        "da",
+        "et",
+        "el",
+        "lv",
+        "lt",
+        "mt",
+        "pl"
+      ],
+      "language_scope_note": "Eight legislative chambers: Bulgaria (bg), Denmark (da), Estonia (et), Greece (el), Latvia (lv), Lithuania (lt), Malta (mt) and Poland (pl). Language must be checked per record; no language counts inferred from file sizes.",
+      "source_coverage": {
+        "legislatures": [
+          "Bulgarian National Assembly",
+          "Danish Folketing",
+          "Estonian Riigikogu",
+          "Greek Hellenic Parliament",
+          "Latvian Saeima",
+          "Lithuanian Seimas",
+          "Maltese House of Representatives",
+          "Polish Sejm"
+        ],
+        "temporal_coverage": "2009–2019",
+        "publisher_reported_sentence_level_records": "approximately 18 million",
+        "document_unit": "sentence-level parliamentary speech segments with date, speaker, party, EU/domestic classification and Comparative Agendas Project policy-area annotations",
+        "files": [
+          {
+            "name": "ParlEE_BG_plenary_speeches.csv",
+            "reported_size": "798.3 MB"
+          },
+          {
+            "name": "ParlEE_DK_plenary_speeches.csv",
+            "reported_size": "1.2 GB"
+          },
+          {
+            "name": "ParlEE_EE_plenary_speeches.csv",
+            "reported_size": "414.6 MB"
+          },
+          {
+            "name": "ParlEE_GR_plenary_speeches.csv",
+            "reported_size": "1.2 GB"
+          },
+          {
+            "name": "ParlEE_LT_plenary_speeches.csv",
+            "reported_size": "518.3 MB"
+          },
+          {
+            "name": "ParlEE_LV_plenary_speeches.csv",
+            "reported_size": "159.4 MB"
+          },
+          {
+            "name": "ParlEE_MT_plenary_speeches.csv",
+            "reported_size": "381.3 MB"
+          },
+          {
+            "name": "ParlEE_PL_plenary_speeches.csv",
+            "reported_size": "627.5 MB"
+          },
+          {
+            "name": "release note_ParlEE-Plenary-V4.pdf",
+            "reported_size": "710.4 KB",
+            "role": "documentation_only_not_training_text"
+          }
+        ]
+      },
+      "rights_caveat": "Harvard Dataverse V1 declares CC0-1.0 for the dataset. The corpus contains speech texts and metadata sourced from eight parliamentary chambers. The dataset-level CC0 notice does not by itself establish the rights of every underlying transcript, speaker/party metadata field, quotation or third-party component. Resolve source rights and applicable reuse terms separately for Bulgaria, Denmark, Estonia, Greece, Latvia, Lithuania, Malta and Poland; exclude any unresolved or incompatible item, withdrawn/opt-out material, sensitive personal data without a documented basis and non-text assets.",
+      "payload_scope": "Candidate scope is limited to the eight CSV speech-text files in ParlEE V4 V1. Exclude the release-note PDF, website images, logos, illustrations and unrelated material. Do not treat metadata fields as text-training permission; retain only fields needed for attribution, provenance and lawful context.",
+      "attribution": "Sylvester, Christine; Khokhlova, Aleksandra; Yordanova, Nikoleta; Greene, Zachary (2024): ParlEE plenary speeches V4 data set: Annotated full-text of 18 million sentence-level plenary speeches of eight European legislative chambers. Harvard Dataverse, V1. DOI: 10.7910/DVN/TLKVWY. CC0 1.0. Preserve country/chamber, source record IDs and original citations.",
+      "split_policy": "The Dataverse landing page does not declare a universal train/validation/test split. Do not infer that every sentence is train. Preserve any source-provided evaluation partition; assign only reviewed train records after complete global G-0 and exact/approximate contamination checks against every protected split.",
+      "required_checks": [
+        "Pin Harvard Dataverse DOI 10.7910/DVN/TLKVWY, V1, and verify the exact CC0-1.0 license notice and version before acquisition.",
+        "Freeze the V1 file inventory, per-file Dataverse identifiers, URLs, response headers, exact byte lengths, MD5 values supplied by Dataverse and independently calculated SHA-256 values; hash extracted/normalized text separately.",
+        "Resolve upstream rights for each parliament separately: Bulgaria, Denmark, Estonia, Greece, Latvia, Lithuania, Malta and Poland. Do not infer source transcript rights solely from the aggregate Dataverse CC0 declaration.",
+        "Preserve attribution to Sylvester, Khokhlova, Yordanova and Greene, Dataverse DOI/version, country/chamber, source URL/ID, date, speaker/party provenance, language, licence and file hashes.",
+        "Audit speaker names, party metadata and other personal data; retain identifiable or sensitive fields only where a documented lawful basis and project policy permit it.",
+        "Parse CSV with a strict schema, validate UTF-8/encoding, delimiters, quoting, row counts, sentence completeness, control characters, language and quality; audit stratified samples by chamber, language, year and field.",
+        "Exclude release-note PDFs, images, logos, third-party illustrations and all non-text payloads from training.",
+        "Cross-deduplicate against ParlaMint 5.0, ParlLawSpeech, ParlSpeech/ParlEE earlier versions, other parliamentary corpora and the complete current corpus; run exact and approximate checks against all validation/test/benchmark/holdout splits.",
+        "Do not merge V1/V2/V3/V4 or chamber subsets without overlap analysis; retain stable source record IDs and version lineage.",
+        "Require complete global G-0, privacy/secrets/malware checks and human sample sign-off; keep acquisition_enabled=false and training_authorized=false until every gate passes."
+      ],
+      "evidence_urls": [
+        "https://doi.org/10.7910/DVN/TLKVWY",
+        "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/TLKVWY",
+        "https://pureportal.strath.ac.uk/en/datasets/parlee-plenary-speeches-data-set-annotated-full-text-of-216-milli/",
+        "https://christineasylvester.weebly.com/data.html"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-02"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -5528,7 +5643,8 @@
     "2026-11-29 source discovery: EuroSciVoc has three distributions explicitly marked CC-BY-4.0 and describes >1,000 taxonomy categories in EN/FR/DE/IT/PL/ES. It is registered discovery-only because its taxonomy is based on OECD FoRD and enriched from CORDIS project descriptions; OECD third-party material and CORDIS beneficiary/grant rights must be resolved separately. No immutable distribution snapshot or payload hash has been acquired.",
     "2026-12-02 rights discovery: ILO Research Repository registered discovery-only for first-party text works from 2023-05-03 onward with item-level CC-BY-4.0; no public bulk-export contract identified. World Bank Documents & Reports API rejected/blocked under current non-commercial API and no-derivatives/default terms; not a new training source.",
     "2026-12-02 source discovery: GESIS ParlLawSpeech v1.0.0 (DOI 10.7802/2824) is listed CC BY 4.0 and covers ~3.09M speeches, 43,582 bills and 28,124 laws across eight European legislatures. Registered discovery-only; per-jurisdiction/document-type upstream rights, personal-data review, archive hashes, ParlaMint overlap and global G-0 remain pending. No payload acquired or admitted.",
-    "2026-12-02 expanded partial G-0 inventory: pinned RONIN-IA manifest-64 records 32 domains × 64 libraries, 0 strict Level-A docs/bytes and 0 fully complete/training-eligible libraries; 5 libraries hold 7,711 source-scoped train docs / 567,271,468 bytes. Known protected splits (CoVoST2, Spanish literature, Mathlib4, NASA, ScienceVerse, Papers, MMLU-Pro and internal domains_v1) are recorded in global_g0_status.partial_protected_split_inventory. Coverage is still partial; G-0 remains blocked."
+    "2026-12-02 expanded partial G-0 inventory: pinned RONIN-IA manifest-64 records 32 domains × 64 libraries, 0 strict Level-A docs/bytes and 0 fully complete/training-eligible libraries; 5 libraries hold 7,711 source-scoped train docs / 567,271,468 bytes. Known protected splits (CoVoST2, Spanish literature, Mathlib4, NASA, ScienceVerse, Papers, MMLU-Pro and internal domains_v1) are recorded in global_g0_status.partial_protected_split_inventory. Coverage is still partial; G-0 remains blocked.",
+    "2026-12-02 discovery: ParlEE plenary speeches V4, Harvard Dataverse V1 DOI 10.7910/DVN/TLKVWY, declares CC0-1.0 and covers eight chambers/languages with ~18M sentence-level records; 5.3 GB is a publisher-reported ZIP size only. Registered discovery-only; per-parliament upstream rights, speaker/party privacy, exact SHA-256 snapshots, overlap with ParlaMint/ParlLawSpeech, quality and global G-0 remain pending. No payload acquired or admitted."
   ],
   "last_candidate_batch": "Run 195 (2026-12-02, group 4/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15567530026; ZIP 653 bytes, SHA-256 7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c; manifest 871 bytes, SHA-256 3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec.",
   "next_candidate_batch": "Do not download any candidate payload until durable private storage or HERETIC_STAGING_PASSPHRASE (at least 32 characters) is configured. Global G-0 remains blocked until every source and protected split is inventoried and audited. Global Voices is a layered CC BY 3.0 article / CC BY 4.0 alignment candidate requiring item-level attribution, third-party and privacy review. ParlaMint.ana 5.0 is a CLARIN.SI CC BY 4.0 candidate requiring national-parliament source-rights and privacy review. Neither is acquisition-enabled or training-authorized.",
@@ -7649,7 +7765,7 @@
     ],
     "last_checked_at": "2026-12-02"
   },
-  "source_count": 120,
+  "source_count": 121,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
