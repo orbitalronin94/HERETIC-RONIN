@@ -821,7 +821,7 @@ class RegistryCandidateTests(unittest.TestCase):
             self.assertEqual(run["admitted_bytes_added"], 0)
             self.assertIs(run["training_authorized"], False)
             self.assertEqual(run["storage_gate"]["status"], "blocked")
-            self.assertIs(run["checks"]["global_G0"], "NOT_RUN")
+            self.assertEqual(run["checks"]["global_G0"], "NOT_RUN")
         self.assertEqual(latest["artifact_zip_bytes"], 653)
         self.assertEqual(previous["artifact_zip_bytes"], 653)
 
