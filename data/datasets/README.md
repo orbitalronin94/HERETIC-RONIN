@@ -14,7 +14,7 @@ Actualizado: 2026-12-02. Este documento distingue **admitido**, **candidato** y 
 | Total de bytes admitidos contabilizados | **703.593.871 bytes (671,0 MiB)** |
 | Objetivo de biblioteca | 500.000.000.000 bytes (500 GB decimal) |
 | G-0 global para nuevas admisiones | **BLOQUEADO**: falta inventario inmutable completo de todos los splits protegidos |
-| Fuentes registradas | 117 (incluye DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
+| Fuentes registradas | 122 (incluye DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
 
 Auditoría source-scoped: [run 42362365447](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/42362365447). Artefacto de auditoría: ID `13570263309`, SHA-256 `db826ced0bcd9158fee17d254faad203e7fe9e317f510e12fcf2cd448bb42dc9`.
 
@@ -1041,3 +1041,19 @@ El manifiesto de 64 bibliotecas declara 32 dominios × 64 bibliotecas, 0 strict 
 - **Estado:** discovery-only, sin descarga ni hashes SHA-256 de payload.
 - **Bloqueos:** derechos por jurisdicción, privacidad de nombres/partidos, integridad CSV/UTF-8, calidad y muestreo estratificado, solapamiento con ParlaMint/ParlLawSpeech/otras versiones ParlEE, deduplicación global y G-0.
 - **Regla:** `acquisition_enabled=false` y `training_authorized=false` hasta completar todos los gates.
+
+## Reconciliación de adquisición — runs 210–211 (2026-12-04 a 2026-12-05)
+
+Las ejecuciones programadas [210](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090) y [211](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807) terminaron con éxito porque el preflight registró el bloqueo de almacenamiento. En ambas, el repositorio público carecía de una contraseña `HERETIC_STAGING_PASSPHRASE` válida; los pasos de instalación, descarga, muestreo y validación quedaron omitidos. Run 211 usó el grupo 1/8.
+
+Run 211 publicó únicamente el manifiesto público: artifact [15924050347](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807/artifacts/15924050347), ZIP 653 bytes, digest SHA-256 declarado por GitHub Actions `438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6`. No se ha recalculado descargando el ZIP. Payload: 0 filas, 0 bytes descargados, 0 bytes comprimidos/expandidos de corpus, 0 staging y 0 bytes admitidos. Los 653 bytes corresponden exclusivamente al artefacto de control.
+
+El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global permanece bloqueado por inventario incompleto de splits protegidos. Fuentes registradas en `registry.json`: **122**; no todas están autorizadas ni adquiridas.
+
+## Nueva candidata biomédica — PMC Open Access Subset (2026-12-05; discovery-only)
+
+Se añade [PubMed Central Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) con alcance estricto a artículos publicados cuya metadata de cada versión y copyright notice confirmen exactamente **CC0-1.0 o CC-BY-4.0**. La distribución actual se sirve desde [PMC Article Datasets en AWS](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/); el cambio de servicio se completó el 26-08-2026 y eliminó los antiguos paquetes baseline/incrementales. El inventario S3 diario es la referencia para detectar altas, modificaciones y retiradas, y debe fijarse antes de adquirir.
+
+Se excluyen CC-BY-SA, CC-BY-ND, NC, licencias custom/ausentes, manuscritos de autor sin clearance separado, artículos embargados/retirados y componentes de terceros no cubiertos. PMC advierte que no posee los derechos de la mayoría de los artículos y que las figuras pueden tener copyright separado. La descarga automatizada solo se hará mediante los servicios autorizados por PMC.
+
+Estado: `candidate_discovery_only`; sin snapshot inmutable, payload, filas ni bytes medidos. `acquisition_enabled=false`, `training_authorized=false`. Pendientes derechos por artículo, inventario/versiones, privacidad clínica, calidad JATS/BioC, deduplicación y G-0 global.
