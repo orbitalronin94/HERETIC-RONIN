@@ -803,7 +803,7 @@ class RegistryCandidateTests(unittest.TestCase):
         checks = " ".join(source["required_checks"]).casefold()
         self.assertIn("daily s3 inventory", checks)
         self.assertIn("etag", checks)
-        self.assertIn("bio c", checks)
+        self.assertIn("bioc", checks)
         self.assertIn("global g-0", checks)
         self.assertGreaterEqual(len(source["evidence_urls"]), 5)
         self.assertGreaterEqual(len(source["required_checks"]), 14)
