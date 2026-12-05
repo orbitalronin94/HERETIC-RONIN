@@ -791,5 +791,22 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertEqual(len(source["source_coverage"]["files"]), 9)
         self.assertGreaterEqual(len(source["evidence_urls"]), 4)
 
+    def test_pmc_oa_subset_is_restricted_to_item_level_cc0_and_cc_by_and_excludes_sa_nd(self):
+        source = self.source("NCBI-PMC:Open-Access-Subset-CC0-and-CC-BY-only")
+        self.assert_discovery_only(source)
+        self.assertIsNone(source["spdx_license_identifier"])
+        self.assertEqual(source["license_exact_allowlist"], ["CC0-1.0", "CC-BY-4.0"])
+        self.assertIn("CC-BY-SA", source["reported_license"])
+        self.assertIn("CC-BY-ND", source["reported_license"])
+        self.assertIn("author manuscripts", source["rights_caveat"])
+        self.assertIn("third-party", source["rights_caveat"])
+        checks = " ".join(source["required_checks"]).casefold()
+        self.assertIn("daily s3 inventory", checks)
+        self.assertIn("etag", checks)
+        self.assertIn("bio c", checks)
+        self.assertIn("global g-0", checks)
+        self.assertGreaterEqual(len(source["evidence_urls"]), 5)
+        self.assertGreaterEqual(len(source["required_checks"]), 14)
+
 if __name__ == "__main__":
     unittest.main()
