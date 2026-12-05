@@ -5587,6 +5587,66 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-12-02"
+    },
+    {
+      "id": "NCBI-PMC:Open-Access-Subset-CC0-and-CC-BY-only",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "retrieval_url": "https://pmc-oa-opendata.s3.amazonaws.com/",
+      "revision": "Current PMC Article Datasets AWS distribution model documented as of 2026-12-05. Legacy FTP/cloud baseline packages were removed in August 2026. No immutable inventory snapshot or per-article object set has yet been frozen; before acquisition pin the exact daily S3 Inventory snapshot, article-version JSON metadata, S3 object keys, ETags, LastModifiedDate values, retrieval timestamp and SHA-256 for every retained payload.",
+      "reported_rows": null,
+      "reported_size": "Not measured. PMC describes millions of articles, but no eligible article count or payload byte count has been measured for the strict CC0-1.0/CC-BY-4.0 allowlist.",
+      "reported_license": "Mixed per article version. Only exact CC0-1.0 and CC-BY-4.0 notices are allowlisted. PMC metadata exposes license information per article version. CC-BY-SA, CC-BY-ND, all CC-BY-NC variants, custom/no-license records and author manuscripts without an explicit qualifying article-level licence are excluded. PMC's commercial-use grouping also includes SA/ND and author manuscripts; that broader grouping is not adopted here.",
+      "spdx_license_identifier": null,
+      "license_exact_allowlist": [
+        "CC0-1.0",
+        "CC-BY-4.0"
+      ],
+      "status": "candidate_discovery_only_pending_daily_inventory_snapshot_item_level_license_third_party_privacy_quality_and_global_g0",
+      "domains": [
+        "biomedical science",
+        "life sciences",
+        "medicine",
+        "public health",
+        "biology",
+        "pharmacology",
+        "neuroscience",
+        "environmental health",
+        "multidisciplinary research"
+      ],
+      "language": [
+        "en"
+      ],
+      "payload_scope": "Full-text XML/BioC text only for individually identified published article versions whose machine-readable metadata and article copyright statement both confirm exactly CC0-1.0 or CC-BY-4.0. Exclude all CC-BY-SA and CC-BY-ND works under current policy, every NC/custom/unlicensed record, author manuscripts unless separately cleared with an explicit qualifying licence, embargoed or removed versions, and all third-party figures/images/tables/supplements unless separately licensed. Preserve article-level attribution and identifiers.",
+      "attribution": "National Library of Medicine, PubMed Central; preserve PMCID, PMID, DOI, article title, authors, journal, publication date, article version, exact copyright/license statement, source URL and all attribution/notice requirements.",
+      "rights_caveat": "PMC is an archive and retrieval service, not the copyright holder for most articles. The Open Access Subset is mixed-license and individual copyright holders' terms govern. PMC explicitly warns that free-to-read is not equivalent to reusable and that images/illustrations may be third-party copyrighted even inside OA articles. The current AWS service stores article versions together and license must be read from each version's JSON metadata. Although PMC describes CC-BY-SA/CC-BY-ND as commercial-use categories, they are excluded because share-alike is not approved and no-derivatives is incompatible with the intended transformations. Author manuscripts are excluded from this candidate despite PMC's retrieval guidance because their rights chain and licence basis require separate item-level review.",
+      "required_checks": [
+        "Use only PMC-authorized retrieval channels: current PMC AWS Cloud Service, PMC OAI-PMH, E-Utilities or BioC; never scrape article pages or use unapproved bulk retrieval.",
+        "Read the current PMC AWS README.txt and freeze a dated daily S3 Inventory snapshot; the inventory is generated daily and lags bucket changes.",
+        "Record each article-version JSON metadata object, PMCID/version, S3 object key, ETag, LastModifiedDate, MD5 metadata where supplied, retrieval timestamp, compressed/expanded bytes and independently calculated SHA-256.",
+        "Require agreement between machine-readable per-version licence metadata and the article's own copyright/license statement; allow exactly CC0-1.0 or CC-BY-4.0 only.",
+        "Reject CC-BY-SA, CC-BY-ND, every CC-BY-NC variant, custom/no-license records, embargoed items, withdrawn/removed versions and records with conflicting rights.",
+        "Exclude author manuscripts unless a separate legal review establishes the exact item-level rights and a compatible licence; do not treat PMC retrieval eligibility as a blanket licence.",
+        "Inspect JATS XML/BioC structure, UTF-8, references, section hierarchy, equations, tables, supplementary files and malformed markup; preserve article structure and citations.",
+        "Exclude or separately clear third-party figures, photographs, tables, maps, datasets, supplements, quoted works and embedded content not covered by the article licence.",
+        "Audit article-level retractions, corrections, version relationships and journal participation status; retain retraction/correction metadata and exclude withdrawn or opt-out records.",
+        "Run privacy/PII and sensitive-data review; research articles may contain case reports, patient narratives, identifiable clinical details or sensitive personal information.",
+        "Scan downloaded files for malware, archive bombs, XML entity attacks, secrets and unexpected executable content before parsing.",
+        "Stratify human review by journal, subject domain, publication year, article version, licence, language and XML feature; do not assume all records are English without detection.",
+        "Deduplicate exact and approximately against all admitted corpora and every protected validation/test/benchmark/holdout split, including other biomedical and web corpora.",
+        "Require complete immutable protected-split inventory and successful global G-0 before marking any record training_eligible or admitted.",
+        "Keep acquisition_enabled=false, training_authorized=false and count_toward_admitted_bytes=false until all item-level rights, snapshot, quality, privacy, deduplication and global G-0 gates pass."
+      ],
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+        "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/oai/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/developers/"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-05"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -7765,7 +7825,7 @@
     ],
     "last_checked_at": "2026-12-02"
   },
-  "source_count": 121,
+  "source_count": 122,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
