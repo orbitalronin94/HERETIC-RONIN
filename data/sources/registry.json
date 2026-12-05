@@ -5587,6 +5587,66 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-12-02"
+    },
+    {
+      "id": "NCBI-PMC:Open-Access-Subset-CC0-and-CC-BY-only",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "retrieval_url": "https://pmc-oa-opendata.s3.amazonaws.com/",
+      "revision": "Current PMC Article Datasets AWS distribution model documented as of 2026-12-05. Legacy FTP/cloud baseline packages were removed in August 2026. No immutable inventory snapshot or per-article object set has yet been frozen; before acquisition pin the exact daily S3 Inventory snapshot, article-version JSON metadata, S3 object keys, ETags, LastModifiedDate values, retrieval timestamp and SHA-256 for every retained payload.",
+      "reported_rows": null,
+      "reported_size": "Not measured. PMC describes millions of articles, but no eligible article count or payload byte count has been measured for the strict CC0-1.0/CC-BY-4.0 allowlist.",
+      "reported_license": "Mixed per article version. Only exact CC0-1.0 and CC-BY-4.0 notices are allowlisted. PMC metadata exposes license information per article version. CC-BY-SA, CC-BY-ND, all CC-BY-NC variants, custom/no-license records and author manuscripts without an explicit qualifying article-level licence are excluded. PMC's commercial-use grouping also includes SA/ND and author manuscripts; that broader grouping is not adopted here.",
+      "spdx_license_identifier": null,
+      "license_exact_allowlist": [
+        "CC0-1.0",
+        "CC-BY-4.0"
+      ],
+      "status": "candidate_discovery_only_pending_daily_inventory_snapshot_item_level_license_third_party_privacy_quality_and_global_g0",
+      "domains": [
+        "biomedical science",
+        "life sciences",
+        "medicine",
+        "public health",
+        "biology",
+        "pharmacology",
+        "neuroscience",
+        "environmental health",
+        "multidisciplinary research"
+      ],
+      "language": [
+        "en"
+      ],
+      "payload_scope": "Full-text XML/BioC text only for individually identified published article versions whose machine-readable metadata and article copyright statement both confirm exactly CC0-1.0 or CC-BY-4.0. Exclude all CC-BY-SA and CC-BY-ND works under current policy, every NC/custom/unlicensed record, author manuscripts unless separately cleared with an explicit qualifying licence, embargoed or removed versions, and all third-party figures/images/tables/supplements unless separately licensed. Preserve article-level attribution and identifiers.",
+      "attribution": "National Library of Medicine, PubMed Central; preserve PMCID, PMID, DOI, article title, authors, journal, publication date, article version, exact copyright/license statement, source URL and all attribution/notice requirements.",
+      "rights_caveat": "PMC is an archive and retrieval service, not the copyright holder for most articles. The Open Access Subset is mixed-license and individual copyright holders' terms govern. PMC explicitly warns that free-to-read is not equivalent to reusable and that images/illustrations may be third-party copyrighted even inside OA articles. The current AWS service stores article versions together and license must be read from each version's JSON metadata. Although PMC describes CC-BY-SA/CC-BY-ND as commercial-use categories, they are excluded because share-alike is not approved and no-derivatives is incompatible with the intended transformations. Author manuscripts are excluded from this candidate despite PMC's retrieval guidance because their rights chain and licence basis require separate item-level review.",
+      "required_checks": [
+        "Use only PMC-authorized retrieval channels: current PMC AWS Cloud Service, PMC OAI-PMH, E-Utilities or BioC; never scrape article pages or use unapproved bulk retrieval.",
+        "Read the current PMC AWS README.txt and freeze a dated daily S3 Inventory snapshot; the inventory is generated daily and lags bucket changes.",
+        "Record each article-version JSON metadata object, PMCID/version, S3 object key, ETag, LastModifiedDate, MD5 metadata where supplied, retrieval timestamp, compressed/expanded bytes and independently calculated SHA-256.",
+        "Require agreement between machine-readable per-version licence metadata and the article's own copyright/license statement; allow exactly CC0-1.0 or CC-BY-4.0 only.",
+        "Reject CC-BY-SA, CC-BY-ND, every CC-BY-NC variant, custom/no-license records, embargoed items, withdrawn/removed versions and records with conflicting rights.",
+        "Exclude author manuscripts unless a separate legal review establishes the exact item-level rights and a compatible licence; do not treat PMC retrieval eligibility as a blanket licence.",
+        "Inspect JATS XML/BioC structure, UTF-8, references, section hierarchy, equations, tables, supplementary files and malformed markup; preserve article structure and citations.",
+        "Exclude or separately clear third-party figures, photographs, tables, maps, datasets, supplements, quoted works and embedded content not covered by the article licence.",
+        "Audit article-level retractions, corrections, version relationships and journal participation status; retain retraction/correction metadata and exclude withdrawn or opt-out records.",
+        "Run privacy/PII and sensitive-data review; research articles may contain case reports, patient narratives, identifiable clinical details or sensitive personal information.",
+        "Scan downloaded files for malware, archive bombs, XML entity attacks, secrets and unexpected executable content before parsing.",
+        "Stratify human review by journal, subject domain, publication year, article version, licence, language and XML feature; do not assume all records are English without detection.",
+        "Deduplicate exact and approximately against all admitted corpora and every protected validation/test/benchmark/holdout split, including other biomedical and web corpora.",
+        "Require complete immutable protected-split inventory and successful global G-0 before marking any record training_eligible or admitted.",
+        "Keep acquisition_enabled=false, training_authorized=false and count_toward_admitted_bytes=false until all item-level rights, snapshot, quality, privacy, deduplication and global G-0 gates pass."
+      ],
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+        "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/oai/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/developers/"
+      ],
+      "count_toward_admitted_bytes": false,
+      "training_authorized": false,
+      "acquisition_enabled": false,
+      "recorded_date": "2026-12-05"
     }
   ],
   "target_library_bytes": 500000000000,
@@ -5646,7 +5706,7 @@
     "2026-12-02 expanded partial G-0 inventory: pinned RONIN-IA manifest-64 records 32 domains × 64 libraries, 0 strict Level-A docs/bytes and 0 fully complete/training-eligible libraries; 5 libraries hold 7,711 source-scoped train docs / 567,271,468 bytes. Known protected splits (CoVoST2, Spanish literature, Mathlib4, NASA, ScienceVerse, Papers, MMLU-Pro and internal domains_v1) are recorded in global_g0_status.partial_protected_split_inventory. Coverage is still partial; G-0 remains blocked.",
     "2026-12-02 discovery: ParlEE plenary speeches V4, Harvard Dataverse V1 DOI 10.7910/DVN/TLKVWY, declares CC0-1.0 and covers eight chambers/languages with ~18M sentence-level records; 5.3 GB is a publisher-reported ZIP size only. Registered discovery-only; per-parliament upstream rights, speaker/party privacy, exact SHA-256 snapshots, overlap with ParlaMint/ParlLawSpeech, quality and global G-0 remain pending. No payload acquired or admitted."
   ],
-  "last_candidate_batch": "Run 195 (2026-12-02, group 4/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15567530026; ZIP 653 bytes, SHA-256 7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c; manifest 871 bytes, SHA-256 3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec.",
+  "last_candidate_batch": "Run 211 (2026-12-05, group 1/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15924050347; ZIP 653 bytes; GitHub Actions SHA-256 digest 438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6 (not independently re-hashed).",
   "next_candidate_batch": "Do not download any candidate payload until durable private storage or HERETIC_STAGING_PASSPHRASE (at least 32 characters) is configured. Global G-0 remains blocked until every source and protected split is inventoried and audited. Global Voices is a layered CC BY 3.0 article / CC BY 4.0 alignment candidate requiring item-level attribution, third-party and privacy review. ParlaMint.ana 5.0 is a CLARIN.SI CC BY 4.0 candidate requiring national-parliament source-rights and privacy review. Neither is acquisition-enabled or training-authorized.",
   "audit_summary": {
     "run_id": 42288107561,
@@ -5701,15 +5761,14 @@
     "protected_split_inventory_complete": false
   },
   "last_candidate_batch_details": {
-    "run_id": 46801996776,
-    "run_number": 195,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776",
-    "head_sha": "ce6f268a43cb8e920018fa841b8e08f920a44894",
-    "created_at": "2026-12-02T03:21:45Z",
-    "updated_at": "2026-12-02T03:22:04Z",
+    "run_id": 47498166807,
+    "run_number": 211,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807",
+    "head_sha": "45da0dca60069f2887120c87bb1b2d959c3feca8",
+    "created_at": "2026-12-05T08:15:35Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 4 of 8; public storage gate blocked before any download",
-    "source_group": 4,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 1 of 8; public storage gate blocked before any download",
+    "source_group": 1,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5730,14 +5789,14 @@
     "retained_payload_bytes": 0,
     "artifact_payload_bytes": 0,
     "artifact_zip_bytes": 653,
-    "artifact_manifest_bytes": 871,
-    "artifact_id": 15567530026,
-    "artifact_name": "heretic-open-source-manifest-46801996776-group-4",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46801996776/artifacts/15567530026",
-    "artifact_sha256": "7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c",
-    "artifact_digest_source": "Downloaded the GitHub Actions artifact ZIP and independently recalculated SHA-256 with sha256sum; it matched the digest in the Actions job log.",
-    "manifest_bytes": 871,
-    "manifest_sha256": "3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec",
+    "artifact_manifest_bytes": null,
+    "artifact_id": 15924050347,
+    "artifact_name": "heretic-open-source-manifest-47498166807-group-1",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807/artifacts/15924050347",
+    "artifact_sha256": "438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6",
+    "artifact_digest_source": "GitHub Actions artifact metadata SHA-256; not independently downloaded and re-hashed in this run.",
+    "manifest_bytes": null,
+    "manifest_sha256": null,
     "source_shard_hashes_status": "No shards existed because the storage gate blocked before download; no shard hashes apply.",
     "admitted_rows_added": 0,
     "admitted_bytes_added": 0,
@@ -5756,24 +5815,24 @@
       "privacy_secrets_malware": "NOT_RUN",
       "license_review": "NOT_RUN"
     },
-    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-payload public manifest was uploaded; no payload or samples were retained.",
+    "storage_risk": "Only a zero-payload public manifest was uploaded; no candidate payload or sample excerpts were retained.",
     "storage_gate": {
       "status": "blocked",
       "required_secret": "HERETIC_STAGING_PASSPHRASE",
       "payload_downloaded": false,
-      "reason": "Public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the secret was missing or too short."
+      "reason": "The public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the job environment did not satisfy the gate."
     },
-    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted. The ZIP and its sole JSON manifest were independently hashed in this review."
+    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted."
   },
   "previous_candidate_batch_details": {
-    "run_id": 46564934821,
-    "run_number": 191,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821",
-    "head_sha": "ce6f268a43cb8e920018fa841b8e08f920a44894",
-    "created_at": "2026-12-01T02:57:21Z",
+    "run_id": 47425232090,
+    "run_number": 210,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090",
+    "head_sha": "45da0dca60069f2887120c87bb1b2d959c3feca8",
+    "created_at": "2026-12-04T21:06:07Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 0 of 8; public storage gate blocked before any download",
-    "source_group": 0,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 7 of 8; public storage gate blocked before any download",
+    "source_group": 7,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5793,13 +5852,13 @@
     "retained_payload_rows": 0,
     "retained_payload_bytes": 0,
     "artifact_payload_bytes": 0,
-    "artifact_zip_bytes": 654,
+    "artifact_zip_bytes": 653,
     "artifact_manifest_bytes": null,
-    "artifact_id": 15447357835,
-    "artifact_name": "heretic-open-source-manifest-46564934821-group-0",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/46564934821/artifacts/15447357835",
-    "artifact_sha256": "0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4",
-    "artifact_digest_source": "GitHub Actions artifact metadata/log digest (sha256); not independently downloaded and re-hashed during this review.",
+    "artifact_id": 15892100002,
+    "artifact_name": "heretic-open-source-manifest-47425232090-group-7",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090/artifacts/15892100002",
+    "artifact_sha256": "740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253",
+    "artifact_digest_source": "GitHub Actions artifact metadata SHA-256; not independently downloaded and re-hashed in this run.",
     "manifest_bytes": null,
     "manifest_sha256": null,
     "source_shard_hashes_status": "No shards existed because the storage gate blocked before download; no shard hashes apply.",
@@ -5808,7 +5867,7 @@
     "training_authorized": false,
     "human_sample_review": "NOT_APPLICABLE; no candidate payload downloaded.",
     "checks": {
-      "storage_preflight": "BLOCKED; repository is public and HERETIC_STAGING_PASSPHRASE was empty in the job environment; no candidate payload was downloaded.",
+      "storage_preflight": "BLOCKED; repository is public and HERETIC_STAGING_PASSPHRASE was missing or shorter than the required 32 characters; no candidate payload was downloaded.",
       "payload_downloaded": false,
       "streamed_train_only": "NOT_RUN",
       "exact_dedup_within_source": "NOT_RUN",
@@ -5820,12 +5879,12 @@
       "privacy_secrets_malware": "NOT_RUN",
       "license_review": "NOT_RUN"
     },
-    "storage_risk": "The public repository storage gate prevented all candidate downloads. Only the zero-payload public manifest was uploaded; no payload or samples were retained.",
+    "storage_risk": "Only a zero-payload public manifest was uploaded; no candidate payload or sample excerpts were retained.",
     "storage_gate": {
       "status": "blocked",
       "required_secret": "HERETIC_STAGING_PASSPHRASE",
       "payload_downloaded": false,
-      "reason": "The public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the job environment contained an empty value."
+      "reason": "The public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the job environment did not satisfy the gate."
     },
     "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted."
   },
@@ -7741,31 +7800,31 @@
     "group_rotation_fix": "Scheduled group index uses ((day_of_year - 1) * 4 + tranche_slot) modulo group_count so four daily slots cover all eight groups exactly once in each 48-hour cycle.",
     "latest_blocked_runs": [
       {
-        "run_id": 46801996776,
-        "run_number": 195,
-        "source_group": 4,
-        "artifact_id": 15567530026,
-        "artifact_sha256": "7afe952678f44ca3a1f54f8d5e55c3a651afadaa6323beba35a26b13a039269c",
-        "manifest_sha256": "3410f1b55d99d02fe29be723a56d8fefb20a81e0c517fe1cc6e7aa0eedcfd8ec",
+        "run_id": 47498166807,
+        "run_number": 211,
+        "source_group": 1,
+        "artifact_id": 15924050347,
+        "artifact_sha256": "438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6",
+        "manifest_sha256": null,
         "artifact_zip_bytes": 653,
-        "artifact_manifest_bytes": 871,
+        "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       },
       {
-        "run_id": 46564934821,
-        "run_number": 191,
-        "source_group": 0,
-        "artifact_id": 15447357835,
-        "artifact_sha256": "0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4",
+        "run_id": 47425232090,
+        "run_number": 210,
+        "source_group": 7,
+        "artifact_id": 15892100002,
+        "artifact_sha256": "740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253",
         "manifest_sha256": null,
-        "artifact_zip_bytes": 654,
+        "artifact_zip_bytes": 653,
         "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       }
     ],
-    "last_checked_at": "2026-12-02"
+    "last_checked_at": "2026-12-05"
   },
-  "source_count": 121,
+  "source_count": 122,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",

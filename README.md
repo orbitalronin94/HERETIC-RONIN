@@ -629,3 +629,9 @@ Splits protegidos conocidos: CoVoST2 270.244 train / 34.051 validation / 33.678 
 [ParlEE plenary speeches V4](https://doi.org/10.7910/DVN/TLKVWY), Harvard Dataverse V1, declares CC0 1.0. It reports approximately 18 million sentence-level parliamentary speech records from Bulgaria, Denmark, Estonia, Greece, Latvia, Lithuania, Malta and Poland (2009–2019). Dataverse lists a 5.3 GB ZIP; this is a publisher-reported size, not a measured download or admission.
 
 The candidate is **discovery-only**. Upstream transcript rights must be resolved separately for each parliament; speaker/party metadata requires privacy review; ParlaMint/ParlLawSpeech/earlier ParlEE overlap, exact file hashes, CSV integrity, language/quality sampling and global G-0 remain pending. No payload was downloaded: `acquisition_enabled=false`, `training_authorized=false`, admitted bytes 0.
+
+## Revisión de curación — 2026-12-05
+
+Las ejecuciones programadas [210](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090) y [211](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807) completaron el preflight, pero bloquearon la adquisición antes de descargar porque el repositorio es público y falta `HERETIC_STAGING_PASSPHRASE` válida. Run 211 publicó solo el manifiesto [artifact 15924050347](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807/artifacts/15924050347), 653 bytes; digest SHA-256 declarado por Actions: `438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6`. No se ha recalculado independientemente. Nuevas admisiones: **0 documentos / 0 bytes**.
+
+El registro contiene 122 fuentes; el resumen de `data/datasets/README.md` se actualiza para reflejar el conteo. Se añadió PMC Open Access Subset como candidata biomédica discovery-only, restringida a licencias exactas CC0-1.0/CC-BY-4.0 por artículo. No se descargó payload. G-0 global sigue bloqueado.
