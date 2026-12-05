@@ -798,7 +798,7 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertEqual(source["license_exact_allowlist"], ["CC0-1.0", "CC-BY-4.0"])
         self.assertIn("CC-BY-SA", source["reported_license"])
         self.assertIn("CC-BY-ND", source["reported_license"])
-        self.assertIn("author manuscripts", source["rights_caveat"])
+        self.assertIn("Author manuscripts", source["rights_caveat"])
         self.assertIn("third-party", source["rights_caveat"])
         checks = " ".join(source["required_checks"]).casefold()
         self.assertIn("daily s3 inventory", checks)
