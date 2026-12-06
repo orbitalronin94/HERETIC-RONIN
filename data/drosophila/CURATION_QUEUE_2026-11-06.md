@@ -880,3 +880,13 @@ Splits conocidos: CoVoST2 270.244/34.051/33.678 (train/validation/test); literat
 ParlEE V4 (DOI 10.7910/DVN/TLKVWY, V1) declara CC0 1.0 en Harvard Dataverse. Cubre ocho cámaras legislativas (Bulgaria, Dinamarca, Estonia, Grecia, Letonia, Lituania, Malta y Polonia), 2009–2019, con aproximadamente 18 millones de segmentos de discurso a nivel de frase. Dataverse lista un ZIP de 5,3 GB; no se ha descargado ni medido.
 
 **Discovery-only; 0 descargas y 0 bytes admitidos.** Resolver derechos upstream por parlamento, PII de speaker/party, hash SHA-256 por CSV, encoding/schema/calidad, muestras estratificadas y deduplicación frente a ParlaMint, ParlLawSpeech y versiones anteriores. No asumir que todas las filas son train; G-0 global incompleto. `acquisition_enabled=false`, `training_authorized=false`.
+
+## Candidata biomédica — PMC Open Access Subset (2026-12-05)
+
+- Fuente primaria: [PMC Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) y [distribución AWS actual](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/).
+- Alcance propuesto: solo versiones de artículos publicados cuya metadata individual y copyright notice confirmen exactamente CC0-1.0 o CC-BY-4.0.
+- Excluir CC-BY-SA (share-alike no aprobado), CC-BY-ND (no derivadas), NC, licencias custom/ausentes, manuscritos de autor sin clearance específico, material retirado/embargado y figuras/adjuntos de terceros no autorizados.
+- El servicio cambió el 26-08-2026: los paquetes baseline antiguos fueron retirados; el inventario S3 diario y los metadatos por versión deben fijarse como snapshot inmutable. Registrar PMCID/version, object key, ETag, LastModifiedDate y SHA-256 propio.
+- Solo retrieval por PMC Cloud/AWS, OAI-PMH, E-Utilities o BioC; no scraping del sitio principal.
+- Privacidad clínica, calidad JATS/BioC, retractions, near-dedup global y G-0 pendientes.
+- Estado: discovery-only; 0 descargas, 0 filas y 0 bytes admitidos; `acquisition_enabled=false`, `training_authorized=false`.
