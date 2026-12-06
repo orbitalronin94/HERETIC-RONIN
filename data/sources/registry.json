@@ -7800,29 +7800,29 @@
     "group_rotation_fix": "Scheduled group index uses ((day_of_year - 1) * 4 + tranche_slot) modulo group_count so four daily slots cover all eight groups exactly once in each 48-hour cycle.",
     "latest_blocked_runs": [
       {
-        "run_id": 47498166807,
-        "run_number": 211,
-        "source_group": 1,
-        "artifact_id": 15924050347,
-        "artifact_sha256": "438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6",
+        "run_id": 47625582097,
+        "run_number": 220,
+        "source_group": 5,
+        "artifact_id": 15976994508,
+        "artifact_sha256": "a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c",
         "manifest_sha256": null,
         "artifact_zip_bytes": 653,
         "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       },
       {
-        "run_id": 47425232090,
-        "run_number": 210,
-        "source_group": 7,
-        "artifact_id": 15892100002,
-        "artifact_sha256": "740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253",
+        "run_id": 47567555042,
+        "run_number": 219,
+        "source_group": 3,
+        "artifact_id": 15952886288,
+        "artifact_sha256": "7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b",
         "manifest_sha256": null,
         "artifact_zip_bytes": 653,
         "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       }
     ],
-    "last_checked_at": "2026-12-05"
+    "last_checked_at": "2026-12-06"
   },
   "source_count": 122,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
