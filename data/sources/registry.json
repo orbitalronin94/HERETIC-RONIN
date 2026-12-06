@@ -5761,14 +5761,14 @@
     "protected_split_inventory_complete": false
   },
   "last_candidate_batch_details": {
-    "run_id": 47498166807,
-    "run_number": 211,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807",
+    "run_id": 47625582097,
+    "run_number": 220,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47625582097",
     "head_sha": "45da0dca60069f2887120c87bb1b2d959c3feca8",
-    "created_at": "2026-12-05T08:15:35Z",
+    "created_at": "2026-12-06T08:00:05Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 1 of 8; public storage gate blocked before any download",
-    "source_group": 1,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 5 of 8; public storage gate blocked before any download",
+    "source_group": 5,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5790,10 +5790,10 @@
     "artifact_payload_bytes": 0,
     "artifact_zip_bytes": 653,
     "artifact_manifest_bytes": null,
-    "artifact_id": 15924050347,
-    "artifact_name": "heretic-open-source-manifest-47498166807-group-1",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807/artifacts/15924050347",
-    "artifact_sha256": "438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6",
+    "artifact_id": 15976994508,
+    "artifact_name": "heretic-open-source-manifest-47625582097-group-5",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47625582097/artifacts/15976994508",
+    "artifact_sha256": "a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c",
     "artifact_digest_source": "GitHub Actions artifact metadata SHA-256; not independently downloaded and re-hashed in this run.",
     "manifest_bytes": null,
     "manifest_sha256": null,
@@ -5822,17 +5822,17 @@
       "payload_downloaded": false,
       "reason": "The public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the job environment did not satisfy the gate."
     },
-    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted."
+    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source payload was downloaded, no candidate rows or payload bytes were produced, and no data was staged or admitted."
   },
   "previous_candidate_batch_details": {
-    "run_id": 47425232090,
-    "run_number": 210,
-    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090",
+    "run_id": 47567555042,
+    "run_number": 219,
+    "run_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47567555042",
     "head_sha": "45da0dca60069f2887120c87bb1b2d959c3feca8",
-    "created_at": "2026-12-04T21:06:07Z",
+    "created_at": "2026-12-05T20:48:31Z",
     "conclusion": "success",
-    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 7 of 8; public storage gate blocked before any download",
-    "source_group": 7,
+    "workflow_mode": "scheduled acquisition preflight; eight deterministic source groups; group 3 of 8; public storage gate blocked before any download",
+    "source_group": 3,
     "source_group_count": 8,
     "candidate_rows": 0,
     "candidate_jsonl_bytes": 0,
@@ -5854,10 +5854,10 @@
     "artifact_payload_bytes": 0,
     "artifact_zip_bytes": 653,
     "artifact_manifest_bytes": null,
-    "artifact_id": 15892100002,
-    "artifact_name": "heretic-open-source-manifest-47425232090-group-7",
-    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090/artifacts/15892100002",
-    "artifact_sha256": "740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253",
+    "artifact_id": 15952886288,
+    "artifact_name": "heretic-open-source-manifest-47567555042-group-3",
+    "artifact_url": "https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47567555042/artifacts/15952886288",
+    "artifact_sha256": "7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b",
     "artifact_digest_source": "GitHub Actions artifact metadata SHA-256; not independently downloaded and re-hashed in this run.",
     "manifest_bytes": null,
     "manifest_sha256": null,
@@ -5886,7 +5886,7 @@
       "payload_downloaded": false,
       "reason": "The public repository requires HERETIC_STAGING_PASSPHRASE with at least 32 characters; the job environment did not satisfy the gate."
     },
-    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source was contacted for payload, no rows or candidate bytes were produced, and no data was staged or admitted."
+    "note": "The successful workflow conclusion means the preflight and zero-byte block completed correctly. No source payload was downloaded, no candidate rows or payload bytes were produced, and no data was staged or admitted."
   },
   "historical_candidate_batches": [
     {
@@ -7800,35 +7800,35 @@
     "group_rotation_fix": "Scheduled group index uses ((day_of_year - 1) * 4 + tranche_slot) modulo group_count so four daily slots cover all eight groups exactly once in each 48-hour cycle.",
     "latest_blocked_runs": [
       {
-        "run_id": 47498166807,
-        "run_number": 211,
-        "source_group": 1,
-        "artifact_id": 15924050347,
-        "artifact_sha256": "438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6",
+        "run_id": 47625582097,
+        "run_number": 220,
+        "source_group": 5,
+        "artifact_id": 15976994508,
+        "artifact_sha256": "a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c",
         "manifest_sha256": null,
         "artifact_zip_bytes": 653,
         "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       },
       {
-        "run_id": 47425232090,
-        "run_number": 210,
-        "source_group": 7,
-        "artifact_id": 15892100002,
-        "artifact_sha256": "740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253",
+        "run_id": 47567555042,
+        "run_number": 219,
+        "source_group": 3,
+        "artifact_id": 15952886288,
+        "artifact_sha256": "7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b",
         "manifest_sha256": null,
         "artifact_zip_bytes": 653,
         "artifact_manifest_bytes": null,
         "storage_gate_status": "blocked"
       }
     ],
-    "last_checked_at": "2026-12-05"
+    "last_checked_at": "2026-12-06"
   },
   "source_count": 122,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
-    "reviewed_at": "2026-12-02",
+    "reviewed_at": "2026-12-06",
     "source_scoped_audit_run_id": 42362365447,
     "source_scoped_audit_artifact_id": 13570263309,
     "source_scoped_audit_script": "scripts/audit_heretic_training_corpus.py",
@@ -7836,7 +7836,7 @@
     "missing_scope": "There is no complete immutable manifest enumerating every current corpus source and every train/validation/test/benchmark/holdout split. The 120 synthetic diagnostic questions are not the protected evaluation inventory.",
     "reason": "The audit script explicitly states that it audits source-scoped RONIN-IA train artifacts and explicitly supplied candidates; its authorization_scope excludes validation/test/holdout and all other unreviewed candidates. This is not a complete global G-0.",
     "policy": "Do not mark any new source training_eligible or admitted until a complete hashed inventory of all current corpus splits and protected evaluation sets has been audited for exact/approximate duplicates and contamination.",
-    "latest_review_note": "Rechecked HERETIC-RONIN main at 37b82a7352604c837cce98cd042cf81e4ff19f4f on 2026-12-02: 21 workflows, acquisition/curation scripts, registry, datasets README/directory, Drosophila queue, current PR validations and latest scheduled acquisition preflight. Run 195 (group 4/8) completed its storage preflight but public storage was blocked before contacting payload sources; ZIP 653 B and manifest 871 B only, independently SHA-256 verified, 0 rows and 0 payload bytes. Read-only inspection of RONIN-IA at pinned commit 139d49ac9e576bfe410e7e7a1755db7c558a26fd and manifest-64 blob 6ebf3ade0f4d791cd735a82bfbba7011c9f31da2 confirms 32 domains × 64 libraries, 0 strict Level-A documents/bytes, 0 fully complete or training-eligible libraries, 5 libraries with source-scoped train text (7,711 documents / 567,271,468 bytes), and zero libraries with global near-duplicate, General/HKD or benchmark/holdout clearance. Known protected partitions now recorded individually (CoVoST2 validation 34,051/test 33,678; MMLU-Pro validation 70/test 12,032): CoVoST2 270,244 train / 34,051 validation / 33,678 test; Spanish literature 608 / 18 / 18; Mathlib4 8,498 / 91 / 108; six individually reviewed NASA files in train (2 v1 + 4 v2), with 824 NASA public-use source records (813 scoped, 11 held) still training-ineligible; ScienceVerse 7,403 source / 7,365 scoped / 7,103 train / 262 held (426,975,945 train text bytes), global near-duplicate and benchmark/holdout pending; nine owner-authorized Papers documents (750,857 bytes) internal-only; MMLU-Pro validation 70 / test 12,032 at b189ec765aa7ed75c8acfea42df31fdae71f97be; and 23-row internal domains_v1 benchmark. This inventory remains partial; G-0 stays blocked and no new source is training-authorized.",
+    "latest_review_note": "Rechecked main at fd67f40d168c9d09fd0f8c6fd885e082fdf4f154 on 2026-12-06. Registry and README reconcile at 122 sources; the Drosophila queue remains 50,000 synthetic candidate rows, not admitted documents. Runs 219 (group 3/8) and 220 (group 5/8) both completed the storage preflight but blocked before payload downloads because durable encrypted storage was not configured. Each published only a 653-byte public manifest; run 219 artifact 15952886288 reports SHA-256 7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b, and run 220 artifact 15976994508 reports SHA-256 a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c (GitHub artifact metadata digests, not independently re-hashed). Both runs produced 0 candidate rows, 0 downloaded payload bytes, 0 staged bytes and 0 admitted bytes. The known protected-split inventory remains partial; global G-0 remains blocked and no new source is training-authorized. The partial protected-split inventory still references RONIN-IA commit 139d49ac9e576bfe410e7e7a1755db7c558a26fd: 32 domains × 64 libraries, 0 strict Level-A documents/bytes, 7,711 source-scoped train documents / 567,271,468 bytes, and no library with global near-duplicate, general/HKD or benchmark/holdout clearance. Known protected splits and the 120 synthetic diagnostic limitation remain as documented; this does not complete G-0. The partial inventory explicitly retains CoVoST2 validation 34,051/test 33,678 and MMLU-Pro validation 70/test 12,032; 0 strict Level-A documents/bytes are admitted in the 64-library manifest.",
     "protected_split_inventory_complete": false,
     "partial_protected_split_inventory": {
       "source_repository": "orbitalronin94/RONIN-IA",

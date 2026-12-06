@@ -1,6 +1,6 @@
 # HERETIC-RONIN — biblioteca de datasets
 
-Actualizado: 2026-12-02. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
+Actualizado: 2026-12-06. Este documento distingue **admitido**, **candidato** y **cuarentena**. El tamaño descargado nunca equivale por sí solo a tamaño entrenable. La revisión manual de candidatos usa muestreo determinista estratificado por fuente, dominio, idioma y formato; los fragmentos nunca se imprimen en logs públicos.
 
 ## Resumen verificable
 
@@ -1057,3 +1057,15 @@ Se añade [PubMed Central Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools
 Se excluyen CC-BY-SA, CC-BY-ND, NC, licencias custom/ausentes, manuscritos de autor sin clearance separado, artículos embargados/retirados y componentes de terceros no cubiertos. PMC advierte que no posee los derechos de la mayoría de los artículos y que las figuras pueden tener copyright separado. La descarga automatizada solo se hará mediante los servicios autorizados por PMC.
 
 Estado: `candidate_discovery_only`; sin snapshot inmutable, payload, filas ni bytes medidos. `acquisition_enabled=false`, `training_authorized=false`. Pendientes derechos por artículo, inventario/versiones, privacidad clínica, calidad JATS/BioC, deduplicación y G-0 global.
+
+
+## Reconciliación de adquisición — runs 219–220 (2026-12-05 a 2026-12-06)
+
+Se verificaron los runs programados [219](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47567555042) y [220](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47625582097). Ambos finalizaron correctamente porque el preflight registró el bloqueo de almacenamiento; no significa que se adquirieran datos.
+
+- **Run 219:** grupo 3/8; artifact [15952886288](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47567555042/artifacts/15952886288), ZIP 653 bytes; digest SHA-256 declarado por GitHub Actions `7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b`.
+- **Run 220:** grupo 5/8; artifact [15976994508](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47625582097/artifacts/15976994508), ZIP 653 bytes; digest SHA-256 declarado por GitHub Actions `a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c`.
+
+En ambos casos, los pasos de instalación, descarga, muestreo y cifrado quedaron omitidos; el artefacto contiene solo el manifiesto público. Los digests anteriores proceden de los metadatos de Actions y no se han recalculado descargando los ZIP. **Payload por run:** 0 filas, 0 bytes remotos descargados, 0 bytes comprimidos/expandidos de corpus, 0 bytes staged y 0 bytes admitidos. Los 653 bytes corresponden al artefacto de control, no a datos de entrenamiento.
+
+El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. Fuentes registradas: **122**. G-0 continúa bloqueado por inventario incompleto de splits protegidos.
