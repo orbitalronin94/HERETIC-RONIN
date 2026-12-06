@@ -808,22 +808,29 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertGreaterEqual(len(source["evidence_urls"]), 5)
         self.assertGreaterEqual(len(source["required_checks"]), 14)
 
-    def test_scheduled_runs_210_and_211_are_reconciled_as_zero_byte_storage_blocks(self):
+    def test_scheduled_runs_219_and_220_are_reconciled_as_zero_byte_storage_blocks(self):
         latest = self.registry["last_candidate_batch_details"]
         previous = self.registry["previous_candidate_batch_details"]
-        self.assertEqual(latest["run_number"], 211)
-        self.assertEqual(previous["run_number"], 210)
+        self.assertEqual(latest["run_number"], 220)
+        self.assertEqual(previous["run_number"], 219)
+        self.assertEqual(latest["source_group"], 5)
+        self.assertEqual(previous["source_group"], 3)
+        self.assertEqual(latest["artifact_id"], 15976994508)
+        self.assertEqual(previous["artifact_id"], 15952886288)
+        self.assertEqual(latest["artifact_sha256"], "a2edb7dce8d4a9156ab001ecb97127050c921c2e773cbb032fdefd448ace845c")
+        self.assertEqual(previous["artifact_sha256"], "7495685e380deff6580926eceddbbe0b33544e6b19840fb3c9d9910ee3fbf27b")
         for run in (latest, previous):
             self.assertEqual(run["conclusion"], "success")
             self.assertEqual(run["candidate_rows"], 0)
             self.assertEqual(run["remote_bytes_downloaded"], 0)
+            self.assertEqual(run["artifact_zip_bytes"], 653)
+            self.assertEqual(run["artifact_payload_bytes"], 0)
+            self.assertEqual(run["staged_rows"], 0)
             self.assertEqual(run["admitted_rows_added"], 0)
             self.assertEqual(run["admitted_bytes_added"], 0)
             self.assertIs(run["training_authorized"], False)
             self.assertEqual(run["storage_gate"]["status"], "blocked")
             self.assertEqual(run["checks"]["global_G0"], "NOT_RUN")
-        self.assertEqual(latest["artifact_zip_bytes"], 653)
-        self.assertEqual(previous["artifact_zip_bytes"], 653)
 
 if __name__ == "__main__":
     unittest.main()
