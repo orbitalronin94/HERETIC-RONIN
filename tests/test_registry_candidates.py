@@ -809,5 +809,23 @@ class RegistryCandidateTests(unittest.TestCase):
         self.assertGreaterEqual(len(source["required_checks"]), 14)
 
 
+    def test_norwegian_municipal_legal_corpus_is_cc0_discovery_only_with_source_and_privacy_gates(self):
+        source = self.source("National Library of Norway:Legal-Documents-Nynorsk-Municipalities-CC0-1.0")
+        self.assert_discovery_only(source)
+        self.assertEqual(source["spdx_license_identifier"], "CC0-1.0")
+        self.assertEqual(source["license_exact_allowlist"], ["CC0-1.0"])
+        self.assertIs(source["acquisition_enabled"], False)
+        self.assertIn("hdl:21.11146/60", source["revision"])
+        self.assertIn("266.1 MB", source["reported_size"])
+        self.assertIn("municipal", source["rights_caveat"])
+        self.assertIn("GDPR", source["rights_caveat"])
+        checks = " ".join(source["required_checks"]).casefold()
+        self.assertIn("per-document", checks)
+        self.assertIn("global g-0", checks)
+        self.assertIn("sha-256", checks)
+        self.assertGreaterEqual(len(source["evidence_urls"]), 4)
+        self.assertGreaterEqual(len(source["required_checks"]), 12)
+
+
 if __name__ == "__main__":
     unittest.main()
