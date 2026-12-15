@@ -5654,7 +5654,7 @@
       "retrieval_url": "https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz",
       "revision": "Språkbanken Resource Catalogue persistent identifier hdl:21.11146/60; catalogue created 2020-12-04, last updated 2023-08-07. Publisher-reported archive name sakspapir_nno_01.tar.gz; mutable URL. No payload revision or SHA-256 established. Freeze exact response bytes, retrieval timestamp, archive member list and per-document URNs before staging.",
       "reported_rows": null,
-      "reported_size": "Publisher reports 266.1 MB compressed archive and approximately 50,000 documents / 127 million words. These are advertised figures only; no payload has been downloaded or measured.",
+      "reported_size": "Not measured. Publisher reports a 266.1 MB compressed archive and approximately 50,000 documents / 127 million words. These are advertised figures only; no payload has been downloaded or measured.",
       "reported_license": "Språkbanken Resource Catalogue declares CC0 1.0 Universal for the corpus and identifies the National Library of Norway as rights holder. SPDX: CC0-1.0. This is a collection-level publisher declaration, not yet independent proof that every crawled municipal document and third-party element was within the depositor's rights or validly dedicated.",
       "spdx_license_identifier": "CC0-1.0",
       "license_exact_allowlist": [
