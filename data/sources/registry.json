@@ -5699,7 +5699,7 @@
         "Freeze the National Library catalogue record and exact archive response; record retrieval timestamp, HTTP metadata, byte length, archive member list and independently calculated SHA-256.",
         "Treat 266.1 MB, 50,000 documents and 127 million words as publisher-reported discovery metadata only; never count them as downloaded, staged or admitted bytes.",
         "Verify the current CC0-1.0 declaration and rights-holder statement from the National Library catalogue at acquisition time; retain a dated copy of the exact rights notice.",
-        "Resolve every document URN to its original municipal source URL and identify the originating municipality, document type, author, publication date and source terms.",
+        "Perform per-document provenance review: resolve every document URN to its original municipal source URL and identify the originating municipality, document type, author, publication date and source terms.",
         "Obtain or document the National Library's authority to dedicate each underlying municipal document and included third-party component to CC0; hold any item with unresolved ownership, restrictive notice or embedded third-party work.",
         "Exclude original PDF attachments, images, logos, signatures, third-party appendices and any content outside the declared text/OCR payload unless separately cleared.",
         "Run Norwegian-language identification separately for Bokmål (nb) and Nynorsk (nn); preserve page numbers, document boundaries, URNs and source URL attribution.",
