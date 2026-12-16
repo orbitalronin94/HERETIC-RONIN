@@ -5647,6 +5647,77 @@
       "training_authorized": false,
       "acquisition_enabled": false,
       "recorded_date": "2026-12-05"
+    },
+    {
+      "id": "National Library of Norway:Legal-Documents-Nynorsk-Municipalities-CC0-1.0",
+      "url": "https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-60/",
+      "retrieval_url": "https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz",
+      "revision": "Språkbanken Resource Catalogue persistent identifier hdl:21.11146/60; catalogue created 2020-12-04, last updated 2023-08-07. Publisher-reported archive name sakspapir_nno_01.tar.gz; mutable URL. No payload revision or SHA-256 established. Freeze exact response bytes, retrieval timestamp, archive member list and per-document URNs before staging.",
+      "reported_rows": null,
+      "reported_size": "Not measured. Publisher reports a 266.1 MB compressed archive and approximately 50,000 documents / 127 million words. These are advertised figures only; no payload has been downloaded or measured.",
+      "reported_license": "Språkbanken Resource Catalogue declares CC0 1.0 Universal for the corpus and identifies the National Library of Norway as rights holder. SPDX: CC0-1.0. This is a collection-level publisher declaration, not yet independent proof that every crawled municipal document and third-party element was within the depositor's rights or validly dedicated.",
+      "spdx_license_identifier": "CC0-1.0",
+      "license_exact_allowlist": [
+        "CC0-1.0"
+      ],
+      "status": "candidate_discovery_only_pending_source_rights_privacy_snapshot_and_global_g0",
+      "domains": [
+        "Norwegian municipal law",
+        "local government",
+        "public administration",
+        "meeting minutes",
+        "civic affairs"
+      ],
+      "language": [
+        "nb",
+        "nn"
+      ],
+      "payload_scope": "Text-only JSON/OCR output and URN inventory from the National Library of Norway corpus. Original PDFs and OCR files are available upon request and are not included in this candidate scope.",
+      "source_coverage": {
+        "publisher_reported_counts": {
+          "documents": 50000,
+          "words": 127000000,
+          "nynorsk_words": 88500000
+        },
+        "formats": [
+          "JSON",
+          "URN list"
+        ],
+        "collection_method": "Veidemann web crawler over municipal websites; PDF documents were OCR-processed using Google OCR API."
+      },
+      "rights_caveat": "The catalogue declares CC0-1.0 and names the National Library of Norway as rights holder. However, the collection was crawled from municipal websites and includes legal documents and meeting minutes; establish the depositor's authority and source terms for each contributing municipality and exclude embedded third-party works, copyrighted attachments and materials with separate notices. Public-sector origin alone is not a blanket rights clearance. Meeting minutes may identify private individuals, employees, residents, minors, witnesses or contain sensitive personal data. Apply GDPR/Norwegian privacy review and hold or redact records where a lawful training basis is not established. OCR errors are known; no original PDF payload is included in this candidate.",
+      "attribution": "National Library of Norway, Språkbanken; corpus source URLs and URNs must be retained per document. Cite the persistent identifier hdl:21.11146/60 and catalogue record.",
+      "author": "National Library of Norway, Språkbanken; source documents authored by the respective municipalities and contributors, to be identified per URN.",
+      "doi_or_identifier": "hdl:21.11146/60",
+      "evidence_urls": [
+        "https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-60/",
+        "https://www.clarin.eu/resource-families/legal-documents-norwegian-nynorsk-municipialities",
+        "https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "required_checks": [
+        "Freeze the National Library catalogue record and exact archive response; record retrieval timestamp, HTTP metadata, byte length, archive member list and independently calculated SHA-256.",
+        "Treat 266.1 MB, 50,000 documents and 127 million words as publisher-reported discovery metadata only; never count them as downloaded, staged or admitted bytes.",
+        "Verify the current CC0-1.0 declaration and rights-holder statement from the National Library catalogue at acquisition time; retain a dated copy of the exact rights notice.",
+        "Perform per-document provenance review: resolve every document URN to its original municipal source URL and identify the originating municipality, document type, author, publication date and source terms.",
+        "Obtain or document the National Library's authority to dedicate each underlying municipal document and included third-party component to CC0; hold any item with unresolved ownership, restrictive notice or embedded third-party work.",
+        "Exclude original PDF attachments, images, logos, signatures, third-party appendices and any content outside the declared text/OCR payload unless separately cleared.",
+        "Run Norwegian-language identification separately for Bokmål (nb) and Nynorsk (nn); preserve page numbers, document boundaries, URNs and source URL attribution.",
+        "Validate JSON schema, UTF-8, archive integrity, member paths, page structure, OCR completeness and known OCR error rates; reject malformed or truncated records.",
+        "Audit samples stratified by municipality, document type, language, year and OCR quality; include manual review for hallucinated or merged OCR text.",
+        "Scan personal and sensitive data in meeting minutes, including private residents, minors, witnesses, health, employment and case details; redact or hold records without a documented lawful basis.",
+        "Scan for secrets, malware, embedded active content and unsafe archive paths before extraction.",
+        "Deduplicate exact and approximately against all existing corpora and every protected validation/test/benchmark/holdout split; use source URN and normalized document text as additional keys.",
+        "Require complete global G-0 inventory and contamination audit before any training_eligible or admitted state.",
+        "Keep acquisition_enabled=false, training_authorized=false, count_toward_admitted_bytes=false and reported_rows=null until all rights, integrity, privacy, quality, deduplication and global gates pass."
+      ],
+      "acquisition_enabled": false,
+      "training_authorized": false,
+      "count_toward_admitted_bytes": false,
+      "reported_bytes_admitted": 0,
+      "split_policy": "No split assigned. Any future candidate split must be explicit and train-only; never import validation/test/benchmark/holdout.",
+      "terms_effective_date": "Catalogue last updated 2023-08-07; re-verify current rights notice before any acquisition.",
+      "disabled_reason": "Discovery-only candidate. Source-level municipal rights, per-document provenance, privacy review, immutable payload snapshot and global G-0 remain unresolved; acquisition is disabled."
     }
   ],
   "target_library_bytes": 500000000000,
@@ -7824,7 +7895,7 @@
     ],
     "last_checked_at": "2026-12-06"
   },
-  "source_count": 122,
+  "source_count": 123,
   "previous_candidate_batch": "Run 191 (2026-12-01, group 0/8): storage gate blocked before download; 0 candidate rows, 0 downloaded/JSONL bytes, 0 durable staged bytes and 0 admitted bytes. Artifact 15447357835; ZIP 654 bytes; GitHub Actions SHA-256 digest 0929d8ccf1574cef345302acf1ba1923982dde9a3c0c6723ddf90e19e2ace8f4.",
   "global_g0_status": {
     "status": "blocked_incomplete_split_inventory",
