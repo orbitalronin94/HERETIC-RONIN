@@ -14,7 +14,7 @@ Actualizado: 2026-12-06. Este documento distingue **admitido**, **candidato** y 
 | Total de bytes admitidos contabilizados | **703.593.871 bytes (671,0 MiB)** |
 | Objetivo de biblioteca | 500.000.000.000 bytes (500 GB decimal) |
 | G-0 global para nuevas admisiones | **BLOQUEADO**: falta inventario inmutable completo de todos los splits protegidos |
-| Fuentes registradas | 122 (incluye DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
+| Fuentes registradas | 123 (incluye la candidata discovery-only de Språkbanken; DGT-Acquis y DGT-TM como discovery-only; JRC-Acquis e IATE quedan bloqueados por derechos/condiciones pendientes) |
 
 Auditoría source-scoped: [run 42362365447](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/42362365447). Artefacto de auditoría: ID `13570263309`, SHA-256 `db826ced0bcd9158fee17d254faad203e7fe9e317f510e12fcf2cd448bb42dc9`.
 
@@ -1048,7 +1048,7 @@ Las ejecuciones programadas [210](https://github.com/orbitalronin94/HERETIC-RONI
 
 Run 210 (grupo 7/8) publicó artifact [15892100002](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47425232090/artifacts/15892100002), ZIP 653 bytes, digest SHA-256 declarado por Actions `740caa846cf058bc47334480ceccf8d7341b802e93143aa1063b0cd6628af253` (no recalculado independientemente). Run 211 publicó únicamente el manifiesto público: artifact [15924050347](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/47498166807/artifacts/15924050347), ZIP 653 bytes, digest SHA-256 declarado por GitHub Actions `438c3e0af26d0811f872fd074b7c1652f6f6668b0b0dbd4c1b680854110b72a6`. No se ha recalculado descargando el ZIP. Payload: 0 filas, 0 bytes descargados, 0 bytes comprimidos/expandidos de corpus, 0 staging y 0 bytes admitidos. Los 653 bytes corresponden exclusivamente al artefacto de control.
 
-El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global permanece bloqueado por inventario incompleto de splits protegidos. Fuentes registradas en `registry.json`: **122**; no todas están autorizadas ni adquiridas.
+El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. G-0 global permanece bloqueado por inventario incompleto de splits protegidos. Fuentes registradas en `registry.json`: **123**; no todas están autorizadas ni adquiridas.
 
 ## Nueva candidata biomédica — PMC Open Access Subset (2026-12-05; discovery-only)
 
@@ -1068,4 +1068,11 @@ Se verificaron los runs programados [219](https://github.com/orbitalronin94/HERE
 
 En ambos casos, los pasos de instalación, descarga, muestreo y cifrado quedaron omitidos; el artefacto contiene solo el manifiesto público. Los digests anteriores proceden de los metadatos de Actions y no se han recalculado descargando los ZIP. **Payload por run:** 0 filas, 0 bytes remotos descargados, 0 bytes comprimidos/expandidos de corpus, 0 bytes staged y 0 bytes admitidos. Los 653 bytes corresponden al artefacto de control, no a datos de entrenamiento.
 
-El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. Fuentes registradas: **122**. G-0 continúa bloqueado por inventario incompleto de splits protegidos.
+El inventario sigue en **260.971 documentos / 703.593.871 bytes (0,140719 % de 500 GB)**. Fuentes registradas: **123**. G-0 continúa bloqueado por inventario incompleto de splits protegidos.
+
+
+## Nueva candidata multilingüe — Språkbanken / documentos municipales noruegos (2026-12-16; discovery-only)
+
+La PR [#79](https://github.com/orbitalronin94/HERETIC-RONIN/pull/79) registra el recurso de la Biblioteca Nacional de Noruega con identificador persistente `hdl:21.11146/60` y declaración de catálogo CC0-1.0. El catálogo informa aproximadamente 50.000 documentos, 127 millones de palabras y un archivo comprimido anunciado de 266,1 MB; **ninguna de esas cifras representa una descarga medida ni bytes admitidos**.
+
+La entrada permanece con `acquisition_enabled=false`, `training_authorized=false`, `count_toward_admitted_bytes=false` y cero bytes admitidos. Requiere congelar snapshot y SHA-256, resolver procedencia por documento y municipio, verificar autoridad del depositante y componentes de terceros, revisar privacidad/GDPR de actas, validar OCR/JSON, deduplicar contra todo el corpus y superar G-0 global. La PR pasó 105 tests en Run [49851323481](https://github.com/orbitalronin94/HERETIC-RONIN/actions/runs/49851323481); el job de adquisición quedó omitido por tratarse de una PR.
